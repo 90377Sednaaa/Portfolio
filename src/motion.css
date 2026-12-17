@@ -1,0 +1,362 @@
+/* ==========================================================================
+   Scroll motion + ambient life
+   --------------------------------------------------------------------------
+   CSS custom properties (written by motion.js, read here):
+
+     --sx   scroll-driven translateX, px   (default 0px)
+     --sy   scroll-driven translateY, px   (default 0px)
+     --sr   scroll-driven rotation, deg    (default 0deg)
+     --scroll-progress   page progress 0..1, set on .motion-progress
+
+   Scroll transforms are composed in this file so the CSS stays in charge of
+   the base transforms (e.g. .toolkit__flower's static 8deg tilt). Ambient
+   loops live on the inner <svg> using the independent translate / rotate /
+   scale properties, so they never fight the scroll-linked transform on the
+   wrapper. All of it is switched off under prefers-reduced-motion: reduce.
+
+   NOTE: selectors that override a transform from style.css are written with
+   two classes (e.g. .doodle.toolkit__flower) so cascade order can't break
+   them regardless of import order.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Scroll-linked compositions (JS sets the variables, CSS composes)
+   -------------------------------------------------------------------------- */
+
+.doodle.about__orb,
+.doodle.experience__plane,
+.project__doodle.project__doodle--koma,
+.project__doodle.project__doodle--subly {
+  transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0)
+    rotate(calc(var(--base-r, 0deg) + var(--sr, 0deg)));
+  will-change: transform;
+}
+
+.doodle.toolkit__flower {
+  /* base tilt of 8deg comes from style.css */
+  transform: translate3d(0, var(--sy, 0px), 0) rotate(calc(8deg + var(--sr, 0deg)));
+  will-change: transform;
+}
+
+.doodle.contact__arrow {
+  transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0);
+}
+
+.doodle.contact__flowers {
+  transform: translate3d(0, var(--sy, 0px), 0) rotate(calc(var(--sr, 0deg)));
+}
+
+.hero__canvas,
+.hero__sky,
+.hero__meadow {
+  transform: translate3d(0, var(--sy, 0px), 0);
+}
+
+.hero__canvas {
+  will-change: transform;
+}
+
+.sky-moment__copy {
+  transform: translate3d(0, var(--sy, 0px), 0);
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   Ambient loops — slow, subtle, transform/opacity only
+   -------------------------------------------------------------------------- */
+
+/* About orb: slow continuous spin + gentle breathing on the svg itself */
+.about__orb svg {
+  transform-origin: 50% 50%;
+  animation:
+    motion-orb-spin 40s linear infinite,
+    motion-orb-breathe 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes motion-orb-spin {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes motion-orb-breathe {
+  from {
+    scale: 0.94;
+  }
+  to {
+    scale: 1.06;
+  }
+}
+
+/* Stars: twinkle, staggered */
+.about__star,
+.toolkit__star,
+.project__doodle--subly-star {
+  transform-origin: 50% 50%;
+  animation: motion-twinkle 4.2s ease-in-out infinite alternate;
+}
+
+.about__star--a {
+  animation-duration: 3.6s;
+  animation-delay: -0.6s;
+}
+
+.about__star--b {
+  animation-duration: 5s;
+  animation-delay: -1.9s;
+}
+
+.toolkit__star {
+  animation-duration: 4.4s;
+  animation-delay: -2.4s;
+}
+
+.project__doodle--subly-star {
+  animation-duration: 3.8s;
+  animation-delay: -1.1s;
+}
+
+@keyframes motion-twinkle {
+  from {
+    opacity: 0.35;
+    transform: scale(0.86) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08) rotate(6deg);
+  }
+}
+
+/* Project scribbles: slow lateral drift + slight tilt on the inner svg */
+.project__doodle--koma svg,
+.project__doodle--subly svg {
+  transform-origin: 50% 50%;
+  will-change: translate, rotate;
+  animation: motion-scribble-sway 11s ease-in-out infinite alternate;
+}
+
+.project__doodle--subly svg {
+  animation-duration: 13s;
+  animation-delay: -4s;
+}
+
+@keyframes motion-scribble-sway {
+  from {
+    translate: -14px 0;
+    rotate: -1.5deg;
+  }
+  to {
+    translate: 14px 0;
+    rotate: 1.5deg;
+  }
+}
+
+/* Toolkit flower: sway 6deg <-> 11deg overall (8deg base + -2..+3deg on svg) */
+.toolkit__flower svg {
+  transform-origin: 50% 100%;
+  animation: motion-flower-sway 7s ease-in-out infinite alternate;
+}
+
+@keyframes motion-flower-sway {
+  from {
+    rotate: -2deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+
+/* Experience plane: floating bob + slight tilt */
+.experience__plane svg {
+  transform-origin: 50% 50%;
+  animation: motion-plane-float 6s ease-in-out infinite alternate;
+}
+
+@keyframes motion-plane-float {
+  from {
+    translate: 0 -7px;
+    rotate: -2deg;
+  }
+  to {
+    translate: 0 7px;
+    rotate: 2deg;
+  }
+}
+
+/* Contact arrow: gentle nudge */
+.contact__arrow svg {
+  animation: motion-arrow-nudge 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes motion-arrow-nudge {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 6px 0;
+  }
+}
+
+/* Hero hand arrow: tiny wiggle (118deg base tilt stays on the wrapper) */
+.hero__hand-arrow svg {
+  transform-origin: 50% 50%;
+  animation: motion-arrow-wiggle 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes motion-arrow-wiggle {
+  from {
+    rotate: -5deg;
+  }
+  to {
+    rotate: 5deg;
+  }
+}
+
+/* Meadow strips: very subtle wind sway */
+.hero__meadow-lines svg,
+.site-footer__meadow-lines svg {
+  transform-origin: 50% 100%;
+  animation: motion-wind 8s ease-in-out infinite alternate;
+}
+
+.site-footer__meadow-lines svg {
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+@keyframes motion-wind {
+  from {
+    transform: skewX(-1.2deg);
+  }
+  to {
+    transform: skewX(1.2deg);
+  }
+}
+
+/* Mobile menu doodle: slow wobble (12deg base tilt stays on the wrapper) */
+.mobile-menu__doodle svg {
+  transform-origin: 50% 50%;
+  animation: motion-menu-wobble 9s ease-in-out infinite alternate;
+}
+
+@keyframes motion-menu-wobble {
+  from {
+    rotate: -6deg;
+  }
+  to {
+    rotate: 6deg;
+  }
+}
+
+/* New motif doodles: gentle life */
+.hero__dandelion svg {
+  transform-origin: 50% 100%;
+  animation: motion-flower-sway 6s ease-in-out -1.5s infinite alternate;
+}
+
+.about__sprout svg {
+  transform-origin: 50% 100%;
+  animation: motion-flower-sway 6.5s ease-in-out -2.5s infinite alternate;
+}
+
+.contact__flowers svg {
+  transform-origin: 50% 100%;
+  animation: motion-flower-sway 8s ease-in-out -3s infinite alternate;
+}
+
+.also__star {
+  animation: motion-twinkle 4.6s ease-in-out -0.8s infinite alternate;
+}
+
+.site-footer__face svg {
+  transform-origin: 50% 50%;
+  animation: motion-menu-wobble 7s ease-in-out -2s infinite alternate;
+}
+
+.toolkit__cube svg {
+  transform-origin: 50% 100%;
+  animation: motion-plane-float 7.5s ease-in-out -2s infinite alternate;
+}
+
+/* --------------------------------------------------------------------------
+   Hand-drawn style scroll progress line (created by motion.js)
+   -------------------------------------------------------------------------- */
+
+.motion-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 101;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll-progress, 0));
+  background: linear-gradient(
+    90deg,
+    var(--sky-deep) 0%,
+    var(--sky) 36%,
+    var(--sun) 66%,
+    var(--meadow) 100%
+  );
+  border-radius: 0 2px 2px 0;
+  box-shadow: 0 0 10px rgba(79, 147, 216, 0.28);
+  opacity: 0.9;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion: no transforms, no loops, no progress line
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle.about__orb,
+  .doodle.experience__plane,
+  .project__doodle.project__doodle--koma,
+  .project__doodle.project__doodle--subly,
+  .doodle.contact__arrow,
+  .doodle.contact__flowers,
+  .hero__canvas,
+  .hero__sky,
+  .hero__meadow,
+  .sky-moment__copy {
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .doodle.toolkit__flower {
+    /* keep the static base tilt from style.css */
+    transform: rotate(8deg) !important;
+    will-change: auto !important;
+  }
+
+  .about__orb svg,
+  .about__star,
+  .toolkit__star,
+  .project__doodle--subly-star,
+  .project__doodle--koma svg,
+  .project__doodle--subly svg,
+  .toolkit__flower svg,
+  .experience__plane svg,
+  .contact__arrow svg,
+  .hero__hand-arrow svg,
+  .hero__meadow-lines svg,
+  .site-footer__meadow-lines svg,
+  .mobile-menu__doodle svg,
+  .hero__dandelion svg,
+  .about__sprout svg,
+  .contact__flowers svg,
+  .also__star,
+  .site-footer__face svg,
+  .toolkit__cube svg {
+    animation: none !important;
+    will-change: auto !important;
+  }
+
+  .motion-progress {
+    display: none !important;
+  }
+}

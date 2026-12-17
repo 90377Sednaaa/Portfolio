@@ -1,0 +1,142 @@
+/* --------------------------------------------------------------------------
+   Procedural scribbles (runtime-generated SVG, see src/scribbles.js)
+   -------------------------------------------------------------------------- */
+
+.proc-scribble {
+  position: absolute;
+  display: block;
+  color: #fff;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.proc-scribble.is-ready {
+  opacity: var(--o, 0.92);
+}
+
+.proc-scribble svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Each stroke draws itself (pathLength="1" normalises the dash), hangs,
+   lifts away, and the whole scribble is redrawn stroke after stroke. */
+.proc-scribble svg path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation: proc-scribble-cycle var(--cycle, 9s) linear infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes proc-scribble-cycle {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1.5% {
+    opacity: var(--op, 1);
+  }
+  11% {
+    stroke-dashoffset: 0;
+    opacity: var(--op, 1);
+  }
+  84% {
+    stroke-dashoffset: 0;
+    opacity: var(--op, 1);
+  }
+  93%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* --- placements ----------------------------------------------------------- */
+
+/* Hero: small scribbles floating in the sky around the 3D sculpture */
+.hero__scribble {
+  z-index: 2;
+}
+
+.hero__scribble--loops {
+  left: 30%;
+  top: 9%;
+  width: clamp(118px, 12vw, 176px);
+  --o: 0.82;
+  --cycle: 10s;
+  transform: rotate(-4deg);
+}
+
+.hero__scribble--spiral {
+  left: 44.5%;
+  top: 11.5%;
+  width: clamp(58px, 5.6vw, 88px);
+  --o: 0.9;
+  --cycle: 7.5s;
+  transform: rotate(8deg);
+}
+
+.hero__scribble--zigzag {
+  right: 7.5%;
+  bottom: 18%;
+  width: clamp(110px, 11vw, 158px);
+  --o: 0.88;
+  --cycle: 8.5s;
+  transform: rotate(-6deg);
+}
+
+/* About: a loose burst scribbled beside the notes */
+.about__scribble {
+  z-index: 1;
+  right: 4.5%;
+  bottom: 3.5%;
+  width: clamp(90px, 9vw, 140px);
+  color: var(--ink);
+  --o: 0.5;
+  --cycle: 11s;
+  transform: rotate(6deg);
+}
+
+/* Contact: a zigzag scrub under the "say hi anytime" note */
+.contact__hand {
+  position: relative;
+}
+
+.contact__scribble {
+  z-index: 1;
+  left: 1%;
+  bottom: -8px;
+  width: clamp(120px, 11vw, 168px);
+  color: var(--coral, #ee7c6d);
+  --o: 0.8;
+  --cycle: 9.5s;
+  transform: rotate(-3deg);
+}
+
+@media (max-width: 860px) {
+  .hero__scribble {
+    display: none;
+  }
+  .about__scribble {
+    right: 2%;
+    bottom: 1%;
+    width: 84px;
+  }
+  .contact__scribble {
+    left: 0;
+    bottom: -6px;
+    width: 110px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proc-scribble svg path {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: var(--op, 1);
+  }
+}

@@ -1,0 +1,22 @@
+/* Custom scribbling cursor — only active when html.has-cursor is set */
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+/* The lightbox dialog lives in the top layer above the cursor canvas,
+   so give the native cursor back while it is open. */
+html.has-cursor dialog[open],
+html.has-cursor dialog[open] * {
+  cursor: auto !important;
+}
+
+.cursor-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  pointer-events: none;
+}

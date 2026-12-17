@@ -1,0 +1,687 @@
+/* ==========================================================================
+   Lean Murillo — Portfolio 2026
+   Dark mode ("Nurture night sky"): token overrides + targeted surface fixes.
+   Everything dark lives in this file; light mode is untouched.
+   ========================================================================== */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Paper & ink — deep blue-ink night with warm paper-white text */
+  --paper: #11151d;
+  --paper-deep: #0b0e14;
+  --white: #1a202b;
+  --ink: #ece8da;
+  --ink-2: #d8d4c5;
+  --ink-soft: #b6b3a5;
+  --muted: #8f939b;
+  --line: rgba(236, 232, 218, 0.14);
+  --line-strong: rgba(236, 232, 218, 0.3);
+
+  /* Sky — lifted so accents read on dark surfaces */
+  --sky: #6fa9e6;
+  --sky-deep: #8bbdee;
+  --sky-mid: #5b93d4;
+  --sky-pale: #1d2c40;
+  --sky-wash: #16222f;
+
+  /* Meadow — moonlit greens */
+  --meadow: #6db072;
+  --meadow-deep: #8cc78f;
+  --meadow-pale: #1a2a20;
+
+  /* Small accents */
+  --sun: #f2d35b;
+  --sun-deep: #e8c552;
+  --coral: #f08a7c;
+
+  scrollbar-color: rgba(236, 232, 218, 0.35) transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+html[data-theme='dark'] ::selection {
+  background: var(--sun);
+  color: #16180f;
+}
+
+html[data-theme='dark'] body::after {
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+}
+
+html[data-theme='dark'] code {
+  background: rgba(236, 232, 218, 0.1);
+}
+
+/* Marker highlight becomes a warm paper highlight with dark text.
+   (.hl, .hero__role-hl, .sky-moment__sub-hl and .skip-link flip via tokens.) */
+
+html[data-theme='dark'] .btn--ink:hover {
+  background: #dcd7c8;
+  border-color: #dcd7c8;
+  box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.7);
+}
+
+html[data-theme='dark'] .btn--ghost-light:hover {
+  background: #fff;
+  color: #16180f;
+  border-color: #fff;
+}
+
+html[data-theme='dark'] .chips span {
+  background: rgba(236, 232, 218, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   Theme toggle button
+   -------------------------------------------------------------------------- */
+
+.theme-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s var(--ease);
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle:focus-visible {
+  border-radius: 50%;
+  outline-offset: 3px;
+}
+
+.theme-toggle__icon {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  transition: opacity 0.3s ease, transform 0.45s var(--ease);
+}
+
+.theme-toggle__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.theme-toggle__icon--moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-toggle__icon--sun {
+  opacity: 0;
+  transform: rotate(-70deg) scale(0.45);
+}
+
+html[data-theme='dark'] .theme-toggle__icon--moon {
+  opacity: 0;
+  transform: rotate(70deg) scale(0.45);
+}
+
+html[data-theme='dark'] .theme-toggle__icon--sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* Row variant inside the mobile menu */
+.theme-toggle--menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  height: auto;
+  margin-top: 18px;
+  padding: 10px 18px 10px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.theme-toggle--menu:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.theme-toggle--menu:focus-visible {
+  border-radius: 999px;
+}
+
+.theme-toggle--menu .theme-toggle__icon {
+  width: 16px;
+  height: 16px;
+}
+
+.theme-toggle__when-dark {
+  display: none;
+}
+
+html[data-theme='dark'] .theme-toggle__when-light {
+  display: none;
+}
+
+html[data-theme='dark'] .theme-toggle__when-dark {
+  display: inline;
+}
+
+/* Smooth colour cross-fade, only while the theme is switching */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-switching :is(
+      body,
+      .about,
+      .experience,
+      .experience__clouds .cloud,
+      .browser,
+      .browser__bar,
+      .browser__url,
+      .browser__tabs,
+      .browser__screen,
+      .project--koma,
+      .project--subly,
+      .project--koma .gallery,
+      .card,
+      .toolkit,
+      .kit__group li,
+      .cert,
+      .sky-moment,
+      .sky-moment__sticky,
+      .contact,
+      .contact__links,
+      .contact__status,
+      .site-footer,
+      .site-footer__meadow,
+      .site-header,
+      .mobile-menu,
+      .chips span,
+      .btn,
+      .copy-btn,
+      .gallery__btn,
+      .gallery--landscape .gallery__frame,
+      .gallery--landscape .gallery__zoom,
+      .gallery__thumb,
+      .print,
+      .about__stamp-ring,
+      .theme-toggle
+    ) {
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease,
+      border-color 0.35s ease,
+      fill 0.35s ease,
+      stroke 0.35s ease;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Header & mobile menu
+   -------------------------------------------------------------------------- */
+
+html[data-theme='dark'] .site-header.is-scrolled {
+  background: rgba(17, 21, 29, 0.88);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+html[data-theme='dark'] .site-header.is-scrolled .theme-toggle:hover {
+  background: rgba(236, 232, 218, 0.12);
+}
+
+html[data-theme='dark'] .site-header.menu-open {
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .mobile-menu {
+  background:
+    radial-gradient(circle at 82% 12%, rgba(210, 226, 255, 0.16) 0%, transparent 42%),
+    linear-gradient(180deg, #081120 0%, #0d1b31 36%, #162b4a 68%, #24425f 100%);
+}
+
+/* --------------------------------------------------------------------------
+   Hero — dusk sky, moon glow, deep hills
+   -------------------------------------------------------------------------- */
+
+html[data-theme='dark'] .hero {
+  background:
+    radial-gradient(60% 45% at 88% 6%, rgba(160, 195, 245, 0.22) 0%, transparent 70%),
+    linear-gradient(
+      180deg,
+      #070d18 0%,
+      #0c1729 22%,
+      #13253f 46%,
+      #1c3454 68%,
+      #264566 86%,
+      #2f5070 100%
+    );
+}
+
+html[data-theme='dark'] .hero__sun {
+  background: radial-gradient(
+    circle,
+    rgba(242, 246, 255, 0.88) 0%,
+    rgba(186, 212, 255, 0.36) 34%,
+    transparent 68%
+  );
+}
+
+html[data-theme='dark'] .hero__sky .cloud {
+  opacity: 0.15;
+}
+
+html[data-theme='dark'] .hero__hill path:nth-child(1) {
+  fill: #2b5a48;
+}
+
+html[data-theme='dark'] .hero__hill path:nth-child(2) {
+  fill: #1d4240;
+}
+
+html[data-theme='dark'] .hero__meadow-lines {
+  color: #9fd0b0;
+  opacity: 0.42;
+}
+
+html[data-theme='dark'] .hero__dandelion {
+  color: #9fd0b0;
+  opacity: 0.8;
+}
+
+/* --------------------------------------------------------------------------
+   About
+   -------------------------------------------------------------------------- */
+
+html[data-theme='dark'] .print {
+  border-color: rgba(236, 232, 218, 0.1);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.4),
+    0 30px 60px -30px rgba(0, 0, 0, 0.75);
+}
+
+html[data-theme='dark'] .tape {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0 5px, transparent 5px 10px),
+    rgba(196, 182, 142, 0.55);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme='dark'] .about__stamp-ring {
+  background: rgba(17, 21, 29, 0.82);
+}
+
+/* --------------------------------------------------------------------------
+   Experience
+   -------------------------------------------------------------------------- */
+
+html[data-theme='dark'] .experience {
+  background: linear-gradient(180deg, #0f1a2b 0%, #111b2a 48%, var(--paper) 100%);
+}
+
+html[data-theme='dark'] .experience__clouds .cloud {
+  opacity: 0.1;
+}
+
+html[data-theme='dark'] .browser {
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.3),
+    0 34px 64px -36px rgba(0, 0, 0, 0.75);
+}
+
+html[data-theme='dark'] .browser__bar {
+  background: #141a24;
+}
+
+html[data-theme='dark'] .browser__dots i {
+  background: #3a4352;
+}
+
+html[data-theme='dark'] .browser__screen {
+  background: #0d1118;
+}
+
+/* --------------------------------------------------------------------------
+   Work — Koma, Subly, cards
+   -------------------------------------------------------------------------- */
+
+html[data-theme='dark'] .project--koma {
+  background: linear-gradient(180deg, var(--paper) 0%, #121b2b 22%, #101a2a 100%);
+}
+
+html[data-theme='dark'] .project--koma .project__media::before {
+  background: radial-gradient(
+    circle,
+    rgba(150, 190, 245, 0.28) 0%,
+    rgba(150, 190, 245, 0) 66%
+  );
+}
+
+html[data-theme='dark'] .project--koma .gallery {
+  border-color: rgba(139, 189, 238, 0.18);
+  background: linear-gradient(155deg, #1a2a42 0%, #162338 52%, #131c2b 100%);
+}
+
+html[data-theme='dark'] .project--koma .gallery--portrait .gallery__frame {
+  box-shadow:
+    0 0 0 1px rgba(236, 232, 218, 0.18),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.07),
+    0 36px 70px -30px rgba(0, 0, 0, 0.8);
+}
+
+html[data-theme='dark'] .project--subly {
+  background:
+    radial-gradient(120% 80% at 85% 0%, rgba(111, 169, 230, 0.14) 0%, transparent 55%),
+    radial-gradient(90% 70% at 0% 100%, rgba(109, 176, 114, 0.1) 0%, transparent 55%),
+    #090c11;
+  border-top: 1px solid rgba(236, 232, 218, 0.1);
+  border-bottom: 1px solid rgba(236, 232, 218, 0.1);
+}
+
+html[data-theme='dark'] .gallery--landscape .gallery__frame {
+  background: #0e131b;
+  box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.7);
+}
+
+html[data-theme='dark'] .gallery--landscape .gallery__zoom {
+  background: #0e131b;
+}
+
+html[data-theme='dark'] .gallery--landscape .gallery__btn {
+  border-color: rgba(236, 232, 218, 0.25);
+  background: rgba(17, 21, 29, 0.9);
+  color: var(--ink);
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.7);
+}
+
+html[data-theme='dark'] .gallery--landscape .gallery__btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+html[data-theme='dark'] .gallery__thumbs {
+  scrollbar-color: rgba(236, 232, 218, 0.3) transparent;
+}
+
+html[data-theme='dark'] .gallery__thumb {
+  background: #252d3a;
+}
+
+html[data-theme='dark'] .card {
+  box-shadow: 0 26px 54px -44px rgba(0, 0, 0, 0.75);
+}
+
+html[data-theme='dark'] .card:hover {
+  box-shadow: 0 34px 64px -40px rgba(0, 0, 0, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   Toolkit & credentials
+   -------------------------------------------------------------------------- */
+
+html[data-theme='dark'] .toolkit {
+  background: linear-gradient(180deg, var(--paper) 0%, #101b1a 22%, #0e1816 100%);
+}
+
+html[data-theme='dark'] .kit__group li {
+  border-bottom-color: rgba(236, 232, 218, 0.1);
+}
+
+html[data-theme='dark'] .cert {
+  box-shadow: 0 22px 46px -40px rgba(0, 0, 0, 0.7);
+}
+
+html[data-theme='dark'] .cert:hover {
+  box-shadow: 0 30px 56px -38px rgba(0, 0, 0, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+   Sky moment — dusk sky, moon glow
+   -------------------------------------------------------------------------- */
+
+html[data-theme='dark'] .sky-moment {
+  background: #0a1322;
+}
+
+html[data-theme='dark'] .sky-moment__sticky {
+  background:
+    radial-gradient(60% 45% at 88% 4%, rgba(170, 200, 248, 0.2) 0%, transparent 70%),
+    linear-gradient(
+      180deg,
+      #07101e 0%,
+      #0d1b31 22%,
+      #152a49 46%,
+      #1e3a60 68%,
+      #294a72 86%,
+      #34587f 100%
+    );
+}
+
+html[data-theme='dark'] .sky-moment__sun {
+  background: radial-gradient(
+    circle,
+    rgba(242, 246, 255, 0.9) 0%,
+    rgba(186, 212, 255, 0.34) 34%,
+    transparent 68%
+  );
+}
+
+html[data-theme='dark'] .sky-moment__bg .cloud {
+  opacity: 0.13;
+}
+
+html[data-theme='dark'] .sky-moment__meta {
+  color: rgba(236, 238, 246, 0.78);
+}
+
+/* --------------------------------------------------------------------------
+   Contact
+   -------------------------------------------------------------------------- */
+
+html[data-theme='dark'] .contact__status {
+  background: rgba(236, 232, 218, 0.06);
+}
+
+html[data-theme='dark'] .contact__links {
+  box-shadow: 0 32px 62px -46px rgba(0, 0, 0, 0.75);
+}
+
+html[data-theme='dark'] .copy-btn.is-copied {
+  color: #0c1a10;
+}
+
+/* --------------------------------------------------------------------------
+   Footer — dusk meadow
+   -------------------------------------------------------------------------- */
+
+html[data-theme='dark'] .site-footer {
+  background: #0a0f18;
+}
+
+html[data-theme='dark'] .site-footer__meadow {
+  background: linear-gradient(
+    180deg,
+    #11151d 0%,
+    #121a2a 22%,
+    #15233b 42%,
+    #172a44 56%,
+    #14283a 68%,
+    #0f2230 100%
+  );
+}
+
+html[data-theme='dark'] .site-footer__sun-glow {
+  background: radial-gradient(
+    closest-side,
+    rgba(226, 236, 255, 0.72) 0%,
+    rgba(170, 200, 245, 0.4) 32%,
+    rgba(120, 160, 220, 0.15) 58%,
+    rgba(120, 160, 220, 0) 78%
+  );
+}
+
+html[data-theme='dark'] .site-footer__sun {
+  color: #e6ecf7;
+  opacity: 0.86;
+}
+
+html[data-theme='dark'] #ft-hill-far stop:nth-child(1) {
+  stop-color: #1c3448;
+}
+html[data-theme='dark'] #ft-hill-far stop:nth-child(2) {
+  stop-color: #24405a;
+}
+html[data-theme='dark'] #ft-hill-far stop:nth-child(3) {
+  stop-color: #3a4f63;
+}
+html[data-theme='dark'] #ft-hill-far stop:nth-child(4) {
+  stop-color: #1b3345;
+}
+
+html[data-theme='dark'] #ft-hill-mid stop:nth-child(1) {
+  stop-color: #245147;
+}
+html[data-theme='dark'] #ft-hill-mid stop:nth-child(2) {
+  stop-color: #1a4039;
+}
+html[data-theme='dark'] #ft-hill-mid stop:nth-child(3) {
+  stop-color: #143630;
+}
+
+html[data-theme='dark'] #ft-hill-near stop:nth-child(1) {
+  stop-color: #1b463a;
+}
+html[data-theme='dark'] #ft-hill-near stop:nth-child(2) {
+  stop-color: #143a30;
+}
+html[data-theme='dark'] #ft-hill-near stop:nth-child(3) {
+  stop-color: #0d2a26;
+}
+
+html[data-theme='dark'] .site-footer__hills path[stroke='#8fc074'] {
+  stroke: #6fa585;
+  opacity: 0.5;
+}
+
+html[data-theme='dark'] .site-footer__hills path[stroke='#1d5230'] {
+  stroke: #0b2420;
+  opacity: 0.6;
+}
+
+html[data-theme='dark'] .site-footer__meadow-lines {
+  color: #7fb596;
+  opacity: 0.6;
+}
+
+html[data-theme='dark'] .site-footer__daisy {
+  color: #b9d6b4;
+  opacity: 0.85;
+}
+
+html[data-theme='dark'] .site-footer__fg {
+  color: #0a1e1c;
+}
+
+html[data-theme='dark'] .site-footer__puff {
+  color: #a9c2b6;
+  opacity: 0.75;
+}
+
+html[data-theme='dark'] .site-footer__seed {
+  color: #c7d0b8;
+  opacity: 0.8;
+}
+
+html[data-theme='dark'] .site-footer__meadow::after {
+  opacity: 0.26;
+  mix-blend-mode: overlay;
+}
+
+html[data-theme='dark'] .site-footer__colophon {
+  border-top-color: rgba(236, 232, 218, 0.18);
+  color: rgba(236, 232, 218, 0.68);
+}
+
+/* --------------------------------------------------------------------------
+   Lightbox
+   -------------------------------------------------------------------------- */
+
+html[data-theme='dark'] .lightbox::backdrop {
+  background: rgba(5, 8, 14, 0.92);
+}
+
+html[data-theme='dark'] .lightbox__close:hover,
+html[data-theme='dark'] .lightbox__nav:hover {
+  color: #16180f;
+}
+
+/* --------------------------------------------------------------------------
+   Optional generated photo layers (see OPTIONAL_PHOTOS in main.js)
+   In dark mode the daylight photos get a night wash so they sit in the dusk
+   palette instead of glowing like daytime cut-outs.
+   -------------------------------------------------------------------------- */
+
+html[data-theme='dark'] .photo-layer--sky,
+html[data-theme='dark'] .photo-layer--sky-moment {
+  opacity: 0.6;
+}
+
+html[data-theme='dark'] .photo-layer--meadow {
+  opacity: 0.58;
+}
+
+html[data-theme='dark'] .photo-layer--sky::before,
+html[data-theme='dark'] .photo-layer--sky-moment::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 11, 24, 0.9) 0%,
+    rgba(10, 20, 40, 0.72) 40%,
+    rgba(18, 34, 60, 0.5) 72%,
+    rgba(28, 48, 74, 0.4) 100%
+  );
+}
+
+html[data-theme='dark'] .photo-layer--meadow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 11, 22, 0.88) 0%,
+    rgba(12, 22, 38, 0.66) 48%,
+    rgba(16, 36, 40, 0.5) 100%
+  );
+}
+
+html[data-theme='dark'] .photo-layer--wash {
+  opacity: 0.22;
+  filter: invert(1) hue-rotate(180deg) saturate(0.7);
+  mix-blend-mode: screen;
+}
