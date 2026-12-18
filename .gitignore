@@ -1,4 +1,5 @@
 .agents/
+.taste-skill/
 skills-lock.json
 
 # dependencies & build output
@@ -6,7 +7,3 @@ node_modules/
 dist/
 *.local
 .DS_Store
-
-# scratch previews from scripts/gen-doodles.mjs
-.doodle-preview.*
-.new-doodles.*

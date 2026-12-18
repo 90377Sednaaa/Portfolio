@@ -13,9 +13,9 @@ function setupGallery(root) {
 
   const items = thumbs.map((thumb, i) => {
     const img = thumb.querySelector('img');
-    const raw = thumb.getAttribute('aria-label') || `${label} screenshot ${i + 1}`;
+    const raw = thumb.dataset.alt || thumb.getAttribute('aria-label') || `${label} screenshot ${i + 1}`;
     return {
-      src: img ? img.getAttribute('src') : '',
+      src: thumb.dataset.src || (img ? img.getAttribute('src') : ''),
       alt: raw.replace(/^View\s+/i, ''),
     };
   });
@@ -75,8 +75,10 @@ function setupGallery(root) {
     });
 
     if (countEl) countEl.textContent = `${pad(index + 1)} / ${pad(len)}`;
-    preload(items[(index + 1) % len].src);
-    preload(items[(index - 1 + len) % len].src);
+    if (!opts.initial) {
+      preload(items[(index + 1) % len].src);
+      preload(items[(index - 1 + len) % len].src);
+    }
   }
 
   thumbs.forEach((thumb, i) => {
@@ -120,7 +122,7 @@ function setupGallery(root) {
     { passive: true }
   );
 
-  show(0);
+  show(0, { initial: true });
 
   return {
     root,
@@ -231,14 +233,5 @@ export function initGalleries() {
     }
   });
 
-  // Preload the first neighbor of each gallery after load, when idle
-  window.addEventListener(
-    'load',
-    () => {
-      const run = () => galleries.forEach((g) => g.preloadNeighbors());
-      if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 2500 });
-      else setTimeout(run, 800);
-    },
-    { once: true }
-  );
+  // Preload neighbor screenshots lazily on first gallery interaction
 }

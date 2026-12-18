@@ -3,47 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lean Murillo — Front-End Developer</title>
+    <title>Lean Murillo</title>
     <meta
       name="description"
-      content="Lean Murillo is a front-end developer and Computer Science student in Davao City. Interfaces, design systems, and the occasional Android app or machine learning experiment."
+      content="Lean Murillo — Front-end developer and Computer Science student in Davao City. Selected work: Koma, Subly, NurseWay, New Century Books OIMS, and XGBoost Phishing Detector."
     />
     <meta name="author" content="Lean Murillo" />
-    <meta name="theme-color" content="#2b66ac" />
-    <link rel="icon" type="image/png" href="./assets/images/Favicon.png" />
+    <meta name="theme-color" content="#040404" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Lean Murillo — Front-End Developer" />
+    <meta property="og:title" content="Lean Murillo" />
     <meta
       property="og:description"
-      content="Front-end developer and Computer Science student in Davao City. Selected work: Koma, Subly, New Century Books OIMS, and a phishing detector."
+      content="Front-end developer and CS student in Davao City building web interfaces, design systems, and Android apps."
     />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Lean Murillo — Front-End Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lean Murillo" />
     <meta
       name="twitter:description"
-      content="Front-end developer and Computer Science student in Davao City. Interfaces, design systems, and the occasional Android app."
+      content="Front-end developer and CS student in Davao City building web interfaces, design systems, and Android apps."
     />
-
-    <script>
-      (function () {
-        var root = document.documentElement;
-        var stored = null;
-        try {
-          stored = localStorage.getItem('lm-theme');
-        } catch (err) {}
-        var theme =
-          stored === 'light' || stored === 'dark'
-            ? stored
-            : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light';
-        root.dataset.theme = theme;
-        root.classList.add('js');
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta && theme === 'dark') meta.setAttribute('content', '#0c1422');
-      })();
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -51,48 +31,41 @@
     <!-- ============================================================ -->
     <!-- HEADER                                                        -->
     <!-- ============================================================ -->
-    <header class="site-header" data-header>
-      <div class="site-header__inner wrap">
+    <header class="site-header" data-header data-surface="dark">
+      <div class="wrap site-header__inner">
         <a class="brand" href="#top" aria-label="Lean Murillo — back to top">
-          <span class="brand__name">lean murillo</span>
-          <span class="brand__mark doodle" data-doodle="asterisk" aria-hidden="true"></span>
+          <span class="brand__word">Lean Murillo</span>
         </a>
 
         <nav class="nav" aria-label="Primary">
-          <a href="#about" data-nav-link>about</a>
-          <a href="#experience" data-nav-link>experience</a>
           <a href="#work" data-nav-link>work</a>
-          <a href="#toolkit" data-nav-link>toolkit</a>
+          <a href="#experience" data-nav-link>experience</a>
+          <a href="#about" data-nav-link>about</a>
+          <a href="#lab" data-nav-link>lab</a>
           <a href="#contact" data-nav-link>contact</a>
         </nav>
 
         <div class="site-header__actions">
           <button
-            class="theme-toggle"
+            class="seed-btn"
             type="button"
-            data-theme-toggle
-            aria-label="Switch to dark theme"
-            aria-pressed="false"
+            data-reseed
+            aria-label="Generate new procedural scribble seed"
+            title="Click to re-seed all procedural scribbles"
           >
-            <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                <circle cx="12" cy="12" r="4.2" />
-                <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" />
-              </svg>
-            </span>
-            <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z" />
-              </svg>
-            </span>
+            <span class="seed-btn__label">seed</span>
+            <span class="seed-btn__code" data-seed-display>0x000000</span>
+            <span class="seed-btn__icon" aria-hidden="true">↻</span>
           </button>
+
           <a
-            class="btn btn--small btn--ink site-header__cv"
+            class="btn btn--outline btn--sm site-header__cv"
             href="./assets/Resume/Resume.docx.pdf"
             download="Murillo_Resume.pdf"
           >
             résumé <span aria-hidden="true">↓</span>
           </a>
+
           <button
             class="menu-toggle"
             type="button"
@@ -108,353 +81,416 @@
       </div>
     </header>
 
-    <!-- Mobile / tablet full-screen menu -->
+    <!-- Mobile full-screen menu -->
     <div class="mobile-menu" id="mobile-menu" data-menu aria-hidden="true">
-      <div class="mobile-menu__inner wrap">
-        <p class="eyebrow eyebrow--light"><span>✳</span> menu</p>
+      <div class="wrap mobile-menu__inner">
         <nav class="mobile-menu__nav" aria-label="Mobile">
-          <a href="#about"><span class="hand">01</span> about</a>
-          <a href="#experience"><span class="hand">02</span> experience</a>
-          <a href="#work"><span class="hand">03</span> work</a>
-          <a href="#toolkit"><span class="hand">04</span> toolkit</a>
-          <a href="#credentials"><span class="hand">05</span> credentials</a>
-          <a href="#contact"><span class="hand">06</span> contact</a>
+          <a href="#work"><span>01</span> work</a>
+          <a href="#experience"><span>02</span> experience</a>
+          <a href="#about"><span>03</span> about</a>
+          <a href="#lab"><span>04</span> lab</a>
+          <a href="#contact"><span>05</span> contact</a>
         </nav>
         <div class="mobile-menu__foot">
+          <button class="seed-btn" type="button" data-reseed>
+            <span class="seed-btn__label">re-seed scribbles</span>
+            <span class="seed-btn__code" data-seed-display>0x000000</span>
+            <span class="seed-btn__icon" aria-hidden="true">↻</span>
+          </button>
           <a href="mailto:l.murillo.546842@umindanao.edu.ph">l.murillo.546842@umindanao.edu.ph</a>
           <div class="mobile-menu__links">
             <a href="https://github.com/90377Sednaaa" target="_blank" rel="noopener noreferrer">github ↗</a>
-            <a href="https://facebook.com/90377Sednaaa" target="_blank" rel="noopener noreferrer">facebook ↗</a>
             <a href="./assets/Resume/Resume.docx.pdf" download="Murillo_Resume.pdf">résumé ↓</a>
           </div>
-          <button
-            class="theme-toggle theme-toggle--menu"
-            type="button"
-            data-theme-toggle
-            aria-label="Switch to dark theme"
-            aria-pressed="false"
-          >
-            <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                <circle cx="12" cy="12" r="4.2" />
-                <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" />
-              </svg>
-            </span>
-            <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z" />
-              </svg>
-            </span>
-            <span aria-hidden="true">
-              <span class="theme-toggle__when-light">dark mode</span>
-              <span class="theme-toggle__when-dark">light mode</span>
-            </span>
-          </button>
         </div>
-        <span class="doodle mobile-menu__doodle" data-doodle="flower" aria-hidden="true"></span>
       </div>
     </div>
 
     <main id="main">
       <!-- ============================================================ -->
-      <!-- HERO — sky, meadow, and a scribble in the air                 -->
+      <!-- HERO — Void Black + Luminous Sky Portal                       -->
       <!-- ============================================================ -->
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero__sky" aria-hidden="true">
-          <span class="cloud cloud--1"></span>
-          <span class="cloud cloud--2"></span>
-          <span class="cloud cloud--3"></span>
-          <span class="cloud cloud--4"></span>
-          <span class="hero__sun"></span>
-        </div>
-
-        <div class="hero__canvas" data-hero-canvas aria-hidden="true"></div>
-        <span class="doodle hero__fallback" data-doodle="orb" aria-hidden="true"></span>
-
-        <div class="hero__meadow" aria-hidden="true">
-          <span class="doodle hero__dandelion" data-doodle="dandelion"></span>
-          <span class="doodle hero__meadow-lines" data-doodle="meadow"></span>
-          <svg class="hero__hill" viewBox="0 0 1440 180" preserveAspectRatio="none" focusable="false">
-            <path d="M0 96 C 220 46, 420 60, 660 86 C 900 112, 1120 54, 1440 72 L1440 180 L0 180 Z" fill="#4d9a4a" />
-            <path d="M0 122 C 260 84, 520 108, 800 122 C 1080 136, 1260 104, 1440 112 L1440 180 L0 180 Z" fill="#357a3c" />
-          </svg>
-        </div>
-
-        <!-- procedural scribbles (fresh on every visit, see src/scribbles.js) -->
-        <span class="proc-scribble hero__scribble hero__scribble--zigzag" data-scribble="zigzag" aria-hidden="true"></span>
-
-        <div class="hero__inner wrap">
-          <div class="hero__copy">
-            <p class="hero__eyebrow hero-enter" style="--i: 0">
-              <span class="tag tag--light">✳ portfolio — 2026</span>
-              <span class="hero__loc">davao city, ph</span>
-            </p>
-
-            <h1 class="hero__title" id="hero-title">
-              <span class="hero__line"><span class="hero-enter" style="--i: 1">lean</span></span>
-              <span class="hero__line"><span class="hero-enter" style="--i: 2">murillo</span></span>
-            </h1>
-
-            <p class="hero__role hero-enter" style="--i: 3">
-              <span class="hero__role-hl">front-end developer</span>
-            </p>
-
-            <p class="hero__lede hero-enter" style="--i: 4">
-              Computer Science student at the University of Mindanao. I build interfaces that load
-              fast, read clearly, and feel calm to use — usually with JavaScript, Tailwind CSS, and
-              Laravel.
-            </p>
-
-            <div class="hero__actions hero-enter" style="--i: 5">
-              <a class="btn btn--ink btn--lg" href="#work">see selected work <span aria-hidden="true">↓</span></a>
-              <a
-                class="btn btn--ghost-light btn--lg"
-                href="./assets/Resume/Resume.docx.pdf"
-                download="Murillo_Resume.pdf"
-              >
-                download résumé <span aria-hidden="true">↓</span>
-              </a>
+      <section
+        class="hero surface--dark"
+        id="top"
+        data-surface="dark"
+        aria-labelledby="hero-title"
+      >
+        <div class="wrap hero__inner">
+          <div class="hero__stage">
+            <div class="exif-rail" aria-hidden="true">
+              <span>| φ 07° 04′ 24″ (N)</span>
+              <span>| λ 125° 36′ 46″ (E)</span>
+              <span>| Davao City · Display P3</span>
             </div>
-          </div>
 
-          <div class="hero__hand hero-enter" style="--i: 6" aria-hidden="true">
-            <span class="hand">hi, nice to meet you</span>
-            <span class="doodle hero__hand-arrow" data-doodle="arrow"></span>
-          </div>
-
-          <ul class="hero__meta hero-enter" style="--i: 6">
-            <li>
-              <span class="hero__meta-label">currently</span>
-              <span class="hero__meta-value">Front-end intern · Infinity Hub (NurseWay)</span>
-            </li>
-            <li>
-              <span class="hero__meta-label">studying</span>
-              <span class="hero__meta-value">BS Computer Science · University of Mindanao</span>
-            </li>
-            <li>
-              <span class="hero__meta-label">open to</span>
-              <span class="hero__meta-value">front-end roles &amp; internships</span>
-            </li>
-          </ul>
-
-          <div class="hero__aside" aria-hidden="true">
-            <span class="doodle hero__compass" data-doodle="compass"></span>
-            <span class="hero__kaomoji">(ജNജ)</span>
-            <span class="hero__coords">07°04′N · 125°36′E</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================ -->
-      <!-- 01 — ABOUT                                                    -->
-      <!-- ============================================================ -->
-      <section class="about section" id="about" aria-labelledby="about-title">
-        <span class="doodle about__orb" data-doodle="orb" data-scroll-draw aria-hidden="true"></span>
-        <span class="doodle about__star about__star--a" data-doodle="star" aria-hidden="true"></span>
-        <span class="doodle about__star about__star--b" data-doodle="star" aria-hidden="true"></span>
-        <span class="proc-scribble about__scribble" data-scribble="burst" aria-hidden="true"></span>
-
-        <div class="wrap about__grid">
-          <div class="about__intro">
-            <p class="eyebrow" data-reveal><span>01</span> about</p>
-            <h2 class="h2" id="about-title" data-reveal>a little <span class="hl"><em>about</em></span> me</h2>
-
-            <p class="lead" data-reveal>
-              I'm Lean — a front-end developer and Computer Science student in Davao City. I like the
-              part of the job where a messy screen becomes something quiet and easy to use.
-            </p>
-            <p data-reveal>
-              I've spent the last three years building interfaces for school projects, a bookstore's
-              inventory system, and a healthcare hiring platform. I work mostly in the front end —
-              layout, components, design systems, accessibility — and I'm comfortable in the back end
-              when a feature needs it.
-            </p>
-            <p data-reveal>
-              Lately I've been spending my free time on Android apps built with Flutter. This site is
-              also where I'm teaching myself Three.js and Lenis, so if the scribbles move, that's why.
-            </p>
-
-            <dl class="facts" data-reveal>
-              <div class="facts__row">
-                <dt>based</dt>
-                <dd>Davao City, Philippines</dd>
-              </div>
-              <div class="facts__row">
-                <dt>studying</dt>
-                <dd>BS Computer Science, University of Mindanao <span>2022 — present</span></dd>
-              </div>
-              <div class="facts__row">
-                <dt>focus</dt>
-                <dd>Front-end development &amp; UI systems</dd>
-              </div>
-              <div class="facts__row">
-                <dt>currently</dt>
-                <dd>Front-end intern at Infinity Hub (NurseWay)</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="about__side">
-            <figure class="print" data-reveal>
-              <span class="tape tape--tl" aria-hidden="true"></span>
-              <span class="tape tape--tr" aria-hidden="true"></span>
+            <div class="portal portal--sky" data-enter>
               <img
-                src="./assets/images/Profile.jpg"
-                alt="Lean Murillo standing on a wooden walkway in a lush green garden in Davao"
-                width="960"
-                height="958"
-                loading="lazy"
+                src="./assets/images/nurture-sky.jpg"
+                alt="Towering sunlit cumulus clouds rising into a deep cerulean daytime sky"
+                width="1200"
+                height="1600"
+                fetchpriority="high"
                 decoding="async"
               />
-              <figcaption class="hand">somewhere green in davao</figcaption>
-            </figure>
-
-            <div class="about__stamp" aria-hidden="true">
-              <svg viewBox="0 0 120 120" class="about__stamp-ring" focusable="false">
-                <defs>
-                  <path id="stamp-circle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" />
-                </defs>
-                <text>
-                  <textPath href="#stamp-circle">FRONT-END DEVELOPER · DAVAO CITY · OPEN TO WORK · </textPath>
-                </text>
-              </svg>
-              <span class="doodle about__stamp-mark" data-doodle="asterisk"></span>
             </div>
-            <span class="doodle about__sprout" data-doodle="sprout" aria-hidden="true"></span>
-          </div>
-        </div>
 
-        <div class="wrap notes">
-          <article class="note" data-reveal>
-            <span class="note__num hand" aria-hidden="true">01</span>
-            <h3>what I do</h3>
-            <p>
-              Responsive interfaces, reusable components, and design systems — the front end of a
-              product, from the first layout to the last empty state.
-            </p>
-          </article>
-          <article class="note" data-reveal style="--d: 90ms">
-            <span class="note__num hand" aria-hidden="true">02</span>
-            <h3>what I'm learning</h3>
-            <p>
-              React, Flutter, and creative coding on the web. This site is where I'm trying out
-              Three.js and Lenis for the first time.
-            </p>
-          </article>
-          <article class="note" data-reveal style="--d: 180ms">
-            <span class="note__num hand" aria-hidden="true">03</span>
-            <h3>what I care about</h3>
-            <p>
-              Pages that load quickly, work with a keyboard and a screen reader, and still make sense
-              to whoever reads the code next year.
-            </p>
-          </article>
+            <div class="hero__void">
+              <canvas
+                class="hero__scribble-canvas"
+                data-hero-scribble
+                title="Click to generate a new procedural scribble seed"
+                aria-hidden="true"
+              ></canvas>
+              <div class="hero__void-note" aria-hidden="true">
+                <span class="mono-dim">click to re-seed</span>
+                <span class="mono-dim" data-seed-display>0x000000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__foot">
+            <div class="hero__identity" data-enter>
+              <h1 class="hero__title" id="hero-title" data-hl>Lean Murillo</h1>
+              <p class="hero__lead">
+                <span data-hl-hold>Front-end developer</span> and Computer Science student in Davao City building web interfaces,
+                design systems, and Android apps.
+              </p>
+              <div class="hero__actions">
+                <a class="btn btn--solid" href="#work">view selected work <span aria-hidden="true">↓</span></a>
+                <a
+                  class="btn btn--outline"
+                  href="./assets/Resume/Resume.docx.pdf"
+                  download="Murillo_Resume.pdf"
+                >
+                  download résumé <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero__sigil" aria-hidden="true" data-enter>
+              <svg class="nurture-compass" viewBox="0 0 120 120" fill="none" stroke="currentColor" focusable="false">
+                <line x1="60" y1="16" x2="60" y2="104" stroke-width="0.7" opacity="0.65" />
+                <line x1="16" y1="60" x2="104" y2="60" stroke-width="0.7" opacity="0.65" />
+                <circle cx="60" cy="60" r="24" stroke-width="0.75" opacity="0.75" />
+                <circle cx="60" cy="60" r="36" stroke-width="0.55" stroke-dasharray="2 4" opacity="0.45" />
+                <circle cx="60" cy="60" r="2" fill="currentColor" stroke="none" />
+                <text x="60" y="10" text-anchor="middle" fill="currentColor" stroke="none" font-size="8" letter-spacing="2">N</text>
+                <text x="60" y="117" text-anchor="middle" fill="currentColor" stroke="none" font-size="8" letter-spacing="2">S</text>
+                <text x="114" y="63" text-anchor="middle" fill="currentColor" stroke="none" font-size="8" letter-spacing="2">E</text>
+                <text x="6" y="63" text-anchor="middle" fill="currentColor" stroke="none" font-size="8" letter-spacing="2">W</text>
+              </svg>
+              <p class="hero__sigil-text">
+                <span class="spaced">davao</span>
+                <span class="kaomoji">(ജNജ)</span>
+                <span class="spaced">2026</span>
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- ============================================================ -->
-      <!-- 02 — EXPERIENCE (NurseWay / Infinity Hub)                     -->
+      <!-- 01 — SELECTED WORK (Gallery White)                            -->
       <!-- ============================================================ -->
-      <section class="experience section" id="experience" aria-labelledby="experience-title">
-        <div class="experience__clouds" aria-hidden="true">
-          <span class="cloud cloud--5"></span>
-          <span class="cloud cloud--6"></span>
-        </div>
-        <span class="doodle experience__plane" data-doodle="plane" data-scroll-draw aria-hidden="true"></span>
-
+      <section
+        class="section work surface--light"
+        id="work"
+        data-surface="light"
+        data-scribble-anchor="orbits"
+        data-scribble-side="left"
+        data-scribble-y="0.22"
+        aria-labelledby="work-title"
+      >
         <div class="wrap">
           <header class="section-head">
-            <p class="eyebrow" data-reveal><span>02</span> experience</p>
-            <h2 class="h2" id="experience-title" data-reveal>interning at <em>Infinity Hub</em></h2>
-            <p class="section-head__meta" data-reveal>
-              NurseWay <span>·</span> Full-stack developer intern <span>·</span> July — August 2026
-            </p>
+            <h2 class="h2" id="work-title" data-hl>selected work</h2>
           </header>
 
-          <div class="experience__grid">
-            <div class="experience__copy">
-              <p class="lead" data-reveal>
-                NurseWay is a hiring platform for nurses and healthcare employers. I joined for a
-                two-month internship and worked across the product — polishing screens, shipping
-                features, and tightening the backend.
+          <!-- Project 01: Koma -->
+          <article class="feature-project" data-reveal aria-labelledby="koma-title">
+            <div class="feature-project__info">
+              <p class="meta-line">01 · android · 2026 · open source</p>
+              <h3 class="project-name" id="koma-title" data-hl>Koma</h3>
+              <p class="project-summary">
+                Local-first Android manga reader built with Flutter, Kotlin, and on-device SQLite.
+                Reads CBZ, ZIP, and image folders offline with paged and webtoon modes, AniList sync,
+                and private reading recaps.
               </p>
-
-              <ol class="log">
-                <li data-reveal>
-                  <span class="log__num">01</span>
-                  <div class="log__body">
-                    <h3>Learned the platform</h3>
-                    <p>
-                      Read through the NurseWay codebase and mapped out a roadmap of UI and feature
-                      improvements.
-                    </p>
-                  </div>
-                </li>
-                <li data-reveal>
-                  <span class="log__num">02</span>
-                  <div class="log__body">
-                    <h3>Rebuilt the core screens</h3>
-                    <p>
-                      Admin, employer, and candidate interfaces — responsive layouts, skeleton
-                      loaders, card and icon animations, and reusable table, form, and pagination
-                      components.
-                    </p>
-                  </div>
-                </li>
-                <li data-reveal>
-                  <span class="log__num">03</span>
-                  <div class="log__body">
-                    <h3>Shipped new features</h3>
-                    <p>
-                      Multi-currency support, a career guide management system, candidate
-                      verification tools, and a redesigned talent search with an improved matching
-                      algorithm.
-                    </p>
-                  </div>
-                </li>
-                <li data-reveal>
-                  <span class="log__num">04</span>
-                  <div class="log__body">
-                    <h3>Tightened the backend</h3>
-                    <p>
-                      Scoped API endpoints, added permission checks and automated tests, and wrote a
-                      51-test suite for edge cases.
-                    </p>
-                  </div>
-                </li>
-                <li data-reveal>
-                  <span class="log__num">05</span>
-                  <div class="log__body">
-                    <h3>Polished the rest</h3>
-                    <p>
-                      Messaging with real-time auto-sync and attachments, branded error pages, and a
-                      round of platform fixes.
-                    </p>
-                  </div>
-                </li>
-              </ol>
-
-              <div class="chips" data-reveal>
-                <span>Laravel</span>
-                <span>Tailwind CSS</span>
-                <span>REST APIs</span>
-                <span>Automated testing</span>
-                <span>MySQL</span>
+              <ul class="spec-tags" aria-label="Koma technologies">
+                <li>Flutter</li>
+                <li>Dart</li>
+                <li>Kotlin</li>
+                <li>SQLite</li>
+                <li>GLSL</li>
+                <li>v1.0.12</li>
+              </ul>
+              <div class="link-row">
+                <a class="link-line" href="https://github.com/90377Sednaaa/koma-reader" target="_blank" rel="noopener noreferrer">github ↗</a>
+                <a class="link-line" href="https://github.com/90377Sednaaa/koma-reader/releases" target="_blank" rel="noopener noreferrer">releases ↗</a>
+                <a class="link-line" href="https://koma-site.sedna90377.workers.dev" target="_blank" rel="noopener noreferrer">website ↗</a>
               </div>
             </div>
 
-            <div class="experience__media" data-reveal>
-              <div class="browser" data-tabs>
-                <div class="browser__bar" aria-hidden="true">
-                  <span class="browser__dots"><i></i><i></i><i></i></span>
-                  <span class="browser__url">nursewayllc.info</span>
+            <div class="feature-project__media">
+              <div class="gallery gallery--portrait" data-gallery data-label="Koma">
+                <div class="gallery__stage">
+                  <button class="gallery__btn gallery__btn--prev" type="button" aria-label="Previous Koma screenshot">←</button>
+                  <figure class="gallery__frame">
+                    <button class="gallery__zoom" type="button" aria-label="Enlarge Koma screenshot">
+                      <img
+                        class="gallery__main"
+                        src="./assets/projects/Koma/home.webp"
+                        alt="Koma home screen with Continue Reading manga covers"
+                        width="760"
+                        height="1735"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                  </figure>
+                  <button class="gallery__btn gallery__btn--next" type="button" aria-label="Next Koma screenshot">→</button>
+                  <span class="gallery__count" data-gallery-count aria-hidden="true">01 / 08</span>
                 </div>
-                <div class="browser__screen" data-tab-panels>
+                <div class="gallery__thumbs" role="group" aria-label="Koma screenshots">
+                  <button class="gallery__thumb is-active" type="button" data-src="./assets/projects/Koma/home.webp" data-alt="Koma home screen with Continue Reading manga covers" aria-current="true">01 home</button>
+                  <button class="gallery__thumb" type="button" data-src="./assets/projects/Koma/library.webp" data-alt="Koma local manga library">02 library</button>
+                  <button class="gallery__thumb" type="button" data-src="./assets/projects/Koma/title.webp" data-alt="Koma title details view">03 title</button>
+                  <button class="gallery__thumb" type="button" data-src="./assets/projects/Koma/reader-horizontal.webp" data-alt="Koma horizontal paged reader">04 paged</button>
+                  <button class="gallery__thumb" type="button" data-src="./assets/projects/Koma/reader-webtoon.webp" data-alt="Koma vertical webtoon strip reader">05 webtoon</button>
+                  <button class="gallery__thumb" type="button" data-src="./assets/projects/Koma/unfold_yearly.jpg" data-alt="Koma Unfold yearly reading recap">06 unfold</button>
+                  <button class="gallery__thumb" type="button" data-src="./assets/projects/Koma/downloads.webp" data-alt="Koma offline chapter downloads">07 downloads</button>
+                  <button class="gallery__thumb" type="button" data-src="./assets/projects/Koma/appearance.webp" data-alt="Koma theme and appearance settings">08 theme</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02: Subly -->
+          <article
+            class="feature-project feature-project--divider"
+            data-reveal
+            data-scribble-anchor="spiky"
+            data-scribble-side="right"
+            data-scribble-y="0.50"
+            aria-labelledby="subly-title"
+          >
+            <div class="feature-project__info">
+              <p class="meta-line">02 · android · 2026</p>
+              <h3 class="project-name" id="subly-title" data-hl>Subly</h3>
+              <p class="project-summary">
+                Monochrome subscription tracker for Android built with Flutter, Firebase, and Riverpod.
+                Pairs a renewal calendar and multi-currency ledger with local reminders and 35+
+                cancellation guides.
+              </p>
+              <ul class="spec-tags" aria-label="Subly technologies">
+                <li>Flutter</li>
+                <li>Firebase</li>
+                <li>Riverpod</li>
+                <li>Local notifications</li>
+                <li>158 tests</li>
+              </ul>
+              <div class="link-row">
+                <a class="link-line" href="https://github.com/90377Sednaaa/subtracker" target="_blank" rel="noopener noreferrer">github ↗</a>
+              </div>
+            </div>
+
+            <div class="feature-project__media">
+              <div class="gallery gallery--portrait" data-gallery data-label="Subly">
+                <div class="gallery__stage">
+                  <button class="gallery__btn gallery__btn--prev" type="button" aria-label="Previous Subly screenshot">←</button>
+                  <figure class="gallery__frame">
+                    <button class="gallery__zoom" type="button" aria-label="Enlarge Subly screenshot">
+                      <img
+                        class="gallery__main"
+                        src="./assets/projects/Subly/Ledger.jpg"
+                        alt="Subly monochrome ledger showing monthly spend total and active subscriptions"
+                        width="900"
+                        height="2050"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                  </figure>
+                  <button class="gallery__btn gallery__btn--next" type="button" aria-label="Next Subly screenshot">→</button>
+                  <span class="gallery__count" data-gallery-count aria-hidden="true">01 / 03</span>
+                </div>
+                <div class="gallery__thumbs" role="group" aria-label="Subly screenshots">
+                  <button class="gallery__thumb is-active" type="button" data-src="./assets/projects/Subly/Ledger.jpg" data-alt="Subly monochrome ledger showing monthly spend total and active subscriptions" aria-current="true">01 ledger</button>
+                  <button class="gallery__thumb" type="button" data-src="./assets/projects/Subly/Calendar.jpg" data-alt="Subly monthly renewal calendar">02 calendar</button>
+                  <button class="gallery__thumb" type="button" data-src="./assets/projects/Subly/Adding_Subscription.jpg" data-alt="Subly new subscription form">03 add</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projects 03 & 04: Compact 2-column grid -->
+          <div class="compact-projects">
+            <article class="compact-card" data-reveal aria-labelledby="ncb-title">
+              <div class="compact-card__head">
+                <p class="meta-line">03 · web · laravel</p>
+                <div class="link-row">
+                  <a class="link-line" href="https://github.com/DioVale2002/ProjectNiLeanRyleugDionard" target="_blank" rel="noopener noreferrer">github ↗</a>
+                  <a class="link-line" href="https://newcenturybooks.onrender.com/" target="_blank" rel="noopener noreferrer">live demo ↗</a>
+                </div>
+              </div>
+              <h3 class="compact-card__title" id="ncb-title" data-hl>New Century Books OIMS</h3>
+              <p class="compact-card__desc">
+                Order and inventory management system for a bookstore: catalog, stock levels, and admin screens.
+              </p>
+
+              <div class="gallery gallery--landscape" data-gallery data-label="New Century Books">
+                <div class="gallery__stage">
+                  <button class="gallery__btn gallery__btn--prev" type="button" aria-label="Previous New Century Books screenshot">←</button>
+                  <figure class="gallery__frame">
+                    <button class="gallery__zoom" type="button" aria-label="Enlarge New Century Books screenshot">
+                      <img
+                        class="gallery__main"
+                        src="./assets/projects/NCB LANDIGN.png"
+                        alt="New Century Books web storefront landing page"
+                        width="1905"
+                        height="1010"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                  </figure>
+                  <button class="gallery__btn gallery__btn--next" type="button" aria-label="Next New Century Books screenshot">→</button>
+                  <span class="gallery__count" data-gallery-count aria-hidden="true">01 / 04</span>
+                </div>
+                <div class="gallery__thumbs" role="group" aria-label="New Century Books screenshots">
+                  <button class="gallery__thumb is-active" type="button" data-src="./assets/projects/NCB LANDIGN.png" data-alt="New Century Books web storefront landing page" aria-current="true">01 landing</button>
+                  <button class="gallery__thumb" type="button" data-src="./assets/projects/NCB BOOKS.png" data-alt="New Century Books catalog and stock view">02 catalog</button>
+                  <button class="gallery__thumb" type="button" data-src="./assets/projects/NCB ADMIN.png" data-alt="New Century Books admin dashboard">03 admin</button>
+                  <button class="gallery__thumb" type="button" data-src="./assets/projects/NCB LOGIN.png" data-alt="New Century Books login page">04 login</button>
+                </div>
+              </div>
+
+              <ul class="spec-tags">
+                <li>Laravel</li>
+                <li>Tailwind CSS</li>
+                <li>JavaScript</li>
+                <li>MySQL</li>
+              </ul>
+            </article>
+
+            <article class="compact-card" data-reveal aria-labelledby="xg-title">
+              <div class="compact-card__head">
+                <p class="meta-line">04 · machine learning · python</p>
+                <div class="link-row">
+                  <a class="link-line" href="https://github.com/90377Sednaaa/XGBoost-Phishing-Detector" target="_blank" rel="noopener noreferrer">github ↗</a>
+                  <a class="link-line" href="https://huggingface.co/spaces/Sedna90377/Phishing-Detector" target="_blank" rel="noopener noreferrer">live demo ↗</a>
+                </div>
+              </div>
+              <h3 class="compact-card__title" id="xg-title" data-hl>XGBoost Phishing Detector</h3>
+              <p class="compact-card__desc">
+                URL phishing classifier trained with 10-fold cross-validation on the UCI dataset and served via Flask.
+              </p>
+
+              <div class="gallery gallery--landscape" data-gallery data-label="XGBoost Phishing Detector">
+                <div class="gallery__stage">
+                  <button class="gallery__btn gallery__btn--prev" type="button" aria-label="Previous XGBoost screenshot">←</button>
+                  <figure class="gallery__frame">
+                    <button class="gallery__zoom" type="button" aria-label="Enlarge XGBoost screenshot">
+                      <img
+                        class="gallery__main"
+                        src="./assets/projects/XG BOOST RESULT.png"
+                        alt="XGBoost phishing detector flagging a malicious URL with confidence score"
+                        width="1898"
+                        height="1010"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                  </figure>
+                  <button class="gallery__btn gallery__btn--next" type="button" aria-label="Next XGBoost screenshot">→</button>
+                  <span class="gallery__count" data-gallery-count aria-hidden="true">01 / 03</span>
+                </div>
+                <div class="gallery__thumbs" role="group" aria-label="XGBoost screenshots">
+                  <button class="gallery__thumb is-active" type="button" data-src="./assets/projects/XG BOOST RESULT.png" data-alt="XGBoost phishing detector flagging a malicious URL with confidence score" aria-current="true">01 result</button>
+                  <button class="gallery__thumb" type="button" data-src="./assets/projects/XG BOOST ANALYZE.png" data-alt="XGBoost URL feature analysis in progress">02 analyze</button>
+                  <button class="gallery__thumb" type="button" data-src="./assets/projects/XG BOOST.png" data-alt="XGBoost phishing detector home screen">03 home</button>
+                </div>
+              </div>
+
+              <ul class="spec-tags">
+                <li>Python</li>
+                <li>XGBoost</li>
+                <li>scikit-learn</li>
+                <li>Flask</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 02 — EXPERIENCE (Void Black)                                  -->
+      <!-- ============================================================ -->
+      <section
+        class="section experience surface--dark"
+        id="experience"
+        data-surface="dark"
+        data-scribble-anchor="thrash"
+        data-scribble-side="right"
+        data-scribble-y="0.50"
+        aria-labelledby="experience-title"
+      >
+        <div class="wrap">
+          <header class="section-head">
+            <h2 class="h2" id="experience-title" data-hl>Infinity Hub — NurseWay</h2>
+            <p class="section-sub">Full-stack developer intern · July — August 2026</p>
+          </header>
+
+          <div class="experience__grid" data-reveal>
+            <div class="experience__body">
+              <p class="lead">
+                Healthcare hiring platform connecting international nurses and US employers.
+              </p>
+
+              <ul class="bullet-ledger">
+                <li>Rebuilt admin, employer, and candidate views with responsive layouts and reusable components.</li>
+                <li>Shipped multi-currency pricing, career guides, verification tools, and redesigned talent search.</li>
+                <li>Scoped REST API endpoints, enforced role permissions, and wrote a 51-test automated suite.</li>
+                <li>Added real-time synced messaging with file attachments and custom error pages.</li>
+              </ul>
+
+              <ul class="spec-tags spec-tags--dark">
+                <li>Laravel</li>
+                <li>Tailwind CSS</li>
+                <li>REST APIs</li>
+                <li>MySQL</li>
+                <li>Automated testing</li>
+              </ul>
+
+              <div class="experience__cta">
+                <a
+                  class="btn btn--solid"
+                  href="https://nursewayllc.info/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  visit nursewayllc.info <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="experience__media">
+              <div class="screen-frame" data-tabs>
+                <div class="screen-frame__bar">
+                  <span class="screen-frame__url">nursewayllc.info</span>
+                  <div class="screen-frame__tabs" role="tablist" aria-label="NurseWay screens">
+                    <button type="button" role="tab" aria-selected="true" data-tab="0">01 landing</button>
+                    <button type="button" role="tab" aria-selected="false" data-tab="1">02 dashboard</button>
+                    <button type="button" role="tab" aria-selected="false" data-tab="2">03 careers</button>
+                  </div>
+                </div>
+                <div class="screen-frame__view" data-tab-panels>
                   <img
                     class="is-active"
                     data-tab-panel
                     src="./assets/projects/NURSEWAY LANDING.png"
-                    alt="NurseWay landing page with a headline and call to action"
+                    alt="NurseWay landing page"
                     width="1747"
                     height="950"
                     loading="lazy"
@@ -463,7 +499,7 @@
                   <img
                     data-tab-panel
                     src="./assets/projects/NURSEWAY DASHBOARD.png"
-                    alt="NurseWay dashboard with candidate and job metrics"
+                    alt="NurseWay candidate and employer dashboard"
                     width="1740"
                     height="943"
                     loading="lazy"
@@ -472,30 +508,13 @@
                   <img
                     data-tab-panel
                     src="./assets/projects/NURSEWAY CAREERS.png"
-                    alt="NurseWay careers page listing open roles"
+                    alt="NurseWay open healthcare roles page"
                     width="1737"
                     height="943"
                     loading="lazy"
                     decoding="async"
                   />
                 </div>
-                <div class="browser__tabs" role="tablist" aria-label="NurseWay screenshots">
-                  <button type="button" role="tab" aria-selected="true" data-tab="0">landing</button>
-                  <button type="button" role="tab" aria-selected="false" data-tab="1">dashboard</button>
-                  <button type="button" role="tab" aria-selected="false" data-tab="2">careers</button>
-                </div>
-              </div>
-
-              <div class="experience__cta">
-                <a
-                  class="btn btn--ink"
-                  href="https://nursewayllc.info/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  visit nursewayllc.info <span aria-hidden="true">↗</span>
-                </a>
-                <span class="hand experience__note">shipped &amp; live</span>
               </div>
             </div>
           </div>
@@ -503,530 +522,195 @@
       </section>
 
       <!-- ============================================================ -->
-      <!-- 03 — SELECTED WORK                                            -->
+      <!-- 03 — ABOUT, TOOLKIT & CREDENTIALS (Gallery White)             -->
       <!-- ============================================================ -->
-      <section class="work" id="work" aria-labelledby="work-title">
-        <div class="wrap work__head">
-          <div>
-            <p class="eyebrow" data-reveal><span>03</span> selected work</p>
-            <h2 class="h2" id="work-title" data-reveal>things I've <em>built</em></h2>
-          </div>
-          <p class="work__intro" data-reveal>
-            Four projects, newest first: two Android apps built with Flutter, a bookstore's inventory
-            system, and a phishing detector.
-          </p>
-        </div>
-
-        <!-- KOMA ---------------------------------------------------- -->
-        <article class="project project--koma" aria-labelledby="koma-title">
-          <span class="doodle project__doodle project__doodle--koma" data-doodle="knot" data-scroll-draw aria-hidden="true"></span>
-          <div class="wrap">
-            <div class="project__top" data-reveal>
-              <p class="catalog">catalog no. 01 <span>·</span> android app <span>·</span> 2026 <span>·</span> open source</p>
-              <ul class="project__links" aria-label="Koma links">
-                <li>
-                  <a class="link-arrow" href="https://github.com/90377Sednaaa/koma-reader" target="_blank" rel="noopener noreferrer">
-                    github <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a class="link-arrow" href="https://github.com/90377Sednaaa/koma-reader/releases" target="_blank" rel="noopener noreferrer">
-                    releases <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a class="link-arrow" href="https://koma-site.sedna90377.workers.dev" target="_blank" rel="noopener noreferrer">
-                    website <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div class="project__title-row" data-reveal>
-              <h3 class="project__title" id="koma-title">Koma</h3>
-              <p class="project__tagline hand">your manga, your library.</p>
-            </div>
-
-            <div class="project__body">
-              <div class="project__text">
-                <p class="lead" data-reveal>
-                  Koma is a local-first manga reader for Android, built with Flutter and Kotlin. It
-                  opens the CBZ, ZIP, and image folders you already own — no account, no catalogue,
-                  no server.
-                </p>
-                <p data-reveal>
-                  It's the project I'm proudest of. The reader handles left-to-right, right-to-left,
-                  webtoon strips, and double-page spreads; your library lives in an on-device SQLite
-                  database; and AniList sync, backups, and optional Mihon-compatible extensions are
-                  there if you want them. Koma Unfold, the reading journal, turns your own reading
-                  log into yearly recaps and monthly digests without uploading a thing.
-                </p>
-
-                <div class="tracklist" data-reveal>
-                  <h4 class="tracklist__head">what's inside</h4>
-                  <ol>
-                    <li>
-                      <span class="tracklist__no">01</span>
-                      <div><strong>Local reader</strong><span>CBZ, ZIP, and plain image folders, read offline from the first launch.</span></div>
-                    </li>
-                    <li>
-                      <span class="tracklist__no">02</span>
-                      <div><strong>Reader modes</strong><span>Left-to-right, right-to-left, webtoon strip, double-page spreads, and auto border crop.</span></div>
-                    </li>
-                    <li>
-                      <span class="tracklist__no">03</span>
-                      <div><strong>AniList sync</strong><span>Two-way progress and score tracking, plus one-tap import of your AniList library.</span></div>
-                    </li>
-                    <li>
-                      <span class="tracklist__no">04</span>
-                      <div><strong>Koma Unfold</strong><span>Yearly recaps, monthly digests, and milestone badges, all computed on the device.</span></div>
-                    </li>
-                    <li>
-                      <span class="tracklist__no">05</span>
-                      <div><strong>Backups &amp; downloads</strong><span>Offline chapter downloads and automatic or manual <code>.tachibk</code> / <code>.json</code> backups.</span></div>
-                    </li>
-                    <li>
-                      <span class="tracklist__no">06</span>
-                      <div><strong>Optional extensions</strong><span>Mihon-compatible repositories you add yourself, with SHA-256 signature checks.</span></div>
-                    </li>
-                    <li>
-                      <span class="tracklist__no">07</span>
-                      <div><strong>Private by default</strong><span>No accounts, no cloud backend, no ads, no telemetry.</span></div>
-                    </li>
-                  </ol>
-                </div>
-
-                <div class="chips" data-reveal>
-                  <span>Flutter</span>
-                  <span>Dart</span>
-                  <span>Kotlin</span>
-                  <span>SQLite</span>
-                  <span>GLSL</span>
-                </div>
-                <p class="fineprint" data-reveal>Apache-2.0 · v1.0.12 · Android 7.0+ · 34 MB</p>
-              </div>
-
-              <div class="project__media" data-reveal>
-                <div class="gallery gallery--portrait" data-gallery data-label="Koma">
-                  <div class="gallery__stage">
-                    <button class="gallery__btn gallery__btn--prev" type="button" aria-label="Previous Koma screenshot">
-                      <span aria-hidden="true">←</span>
-                    </button>
-                    <figure class="gallery__frame">
-                      <button class="gallery__zoom" type="button" aria-label="Open Koma screenshot larger">
-                        <img
-                          class="gallery__main"
-                          src="./assets/projects/Koma/home.webp"
-                          alt="Koma home screen with a Continue Reading row of manga covers"
-                          width="760"
-                          height="1735"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </button>
-                    </figure>
-                    <button class="gallery__btn gallery__btn--next" type="button" aria-label="Next Koma screenshot">
-                      <span aria-hidden="true">→</span>
-                    </button>
-                    <span class="gallery__count" data-gallery-count aria-hidden="true">01 / 11</span>
-                  </div>
-                  <div class="gallery__thumbs" role="group" aria-label="Koma screenshots">
-                    <button class="gallery__thumb is-active" type="button" aria-label="View Koma screenshot 1: home" aria-current="true">
-                      <img src="./assets/projects/Koma/home.webp" alt="" loading="lazy" />
-                    </button>
-                    <button class="gallery__thumb" type="button" aria-label="View Koma screenshot 2: library">
-                      <img src="./assets/projects/Koma/library.webp" alt="" loading="lazy" />
-                    </button>
-                    <button class="gallery__thumb" type="button" aria-label="View Koma screenshot 3: title details">
-                      <img src="./assets/projects/Koma/title.webp" alt="" loading="lazy" />
-                    </button>
-                    <button class="gallery__thumb" type="button" aria-label="View Koma screenshot 4: paged reader">
-                      <img src="./assets/projects/Koma/reader-horizontal.webp" alt="" loading="lazy" />
-                    </button>
-                    <button class="gallery__thumb" type="button" aria-label="View Koma screenshot 5: webtoon reader">
-                      <img src="./assets/projects/Koma/reader-webtoon.webp" alt="" loading="lazy" />
-                    </button>
-                    <button class="gallery__thumb" type="button" aria-label="View Koma screenshot 6: Unfold yearly recap">
-                      <img src="./assets/projects/Koma/unfold_yearly.jpg" alt="" loading="lazy" />
-                    </button>
-                    <button class="gallery__thumb" type="button" aria-label="View Koma screenshot 7: Unfold monthly digest">
-                      <img src="./assets/projects/Koma/unfold_monthly.jpg" alt="" loading="lazy" />
-                    </button>
-                    <button class="gallery__thumb" type="button" aria-label="View Koma screenshot 8: Unfold milestones">
-                      <img src="./assets/projects/Koma/unfold_milestones.jpg" alt="" loading="lazy" />
-                    </button>
-                    <button class="gallery__thumb" type="button" aria-label="View Koma screenshot 9: chapters">
-                      <img src="./assets/projects/Koma/chapters.webp" alt="" loading="lazy" />
-                    </button>
-                    <button class="gallery__thumb" type="button" aria-label="View Koma screenshot 10: downloads">
-                      <img src="./assets/projects/Koma/downloads.webp" alt="" loading="lazy" />
-                    </button>
-                    <button class="gallery__thumb" type="button" aria-label="View Koma screenshot 11: appearance">
-                      <img src="./assets/projects/Koma/appearance.webp" alt="" loading="lazy" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- SUBLY (dark spread) --------------------------------------- -->
-        <article class="project project--subly" aria-labelledby="subly-title">
-          <span class="doodle project__doodle project__doodle--subly" data-doodle="knot2" data-scroll-draw aria-hidden="true"></span>
-          <span class="doodle project__doodle project__doodle--subly-star" data-doodle="star" aria-hidden="true"></span>
-          <div class="wrap">
-            <div class="project__top" data-reveal>
-              <p class="catalog">catalog no. 02 <span>·</span> android app <span>·</span> 2026</p>
-              <ul class="project__links" aria-label="Subly links">
-                <li>
-                  <a class="link-arrow" href="https://github.com/90377Sednaaa/subtracker" target="_blank" rel="noopener noreferrer">
-                    github <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div class="project__title-row" data-reveal>
-              <h3 class="project__title" id="subly-title">Subly</h3>
-              <p class="project__tagline hand">know where your money recurs.</p>
-            </div>
-
-            <div class="project__body project__body--reverse">
-              <div class="project__media" data-reveal>
-                <div class="gallery gallery--portrait gallery--light" data-gallery data-label="Subly">
-                  <div class="gallery__stage">
-                    <button class="gallery__btn gallery__btn--prev" type="button" aria-label="Previous Subly screenshot">
-                      <span aria-hidden="true">←</span>
-                    </button>
-                    <figure class="gallery__frame">
-                      <button class="gallery__zoom" type="button" aria-label="Open Subly screenshot larger">
-                        <img
-                          class="gallery__main"
-                          src="./assets/projects/Subly/Ledger.jpg"
-                          alt="Subly ledger view showing a $40 monthly total, a 52% spend ring, and a list of subscriptions"
-                          width="900"
-                          height="2050"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </button>
-                    </figure>
-                    <button class="gallery__btn gallery__btn--next" type="button" aria-label="Next Subly screenshot">
-                      <span aria-hidden="true">→</span>
-                    </button>
-                    <span class="gallery__count" data-gallery-count aria-hidden="true">01 / 03</span>
-                  </div>
-                  <div class="gallery__thumbs" role="group" aria-label="Subly screenshots">
-                    <button class="gallery__thumb is-active" type="button" aria-label="View Subly screenshot 1: ledger" aria-current="true">
-                      <img src="./assets/projects/Subly/Ledger.jpg" alt="" loading="lazy" />
-                    </button>
-                    <button class="gallery__thumb" type="button" aria-label="View Subly screenshot 2: calendar">
-                      <img src="./assets/projects/Subly/Calendar.jpg" alt="" loading="lazy" />
-                    </button>
-                    <button class="gallery__thumb" type="button" aria-label="View Subly screenshot 3: new subscription">
-                      <img src="./assets/projects/Subly/Adding_Subscription.jpg" alt="" loading="lazy" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="project__text">
-                <p class="lead" data-reveal>
-                  Subly is a subscription tracker for Android with a deliberately quiet, monochrome
-                  interface. It keeps your recurring payments in one place and shows you, plainly,
-                  what they add up to.
-                </p>
-                <p data-reveal>
-                  There are two ways to look at it: a calendar of upcoming renewals, and a ledger
-                  with monthly and annual totals. Currencies stay separate — no pretend conversions.
-                  Reminders are scheduled on the device three days before a renewal or trial ends,
-                  and a directory of 35+ services links straight to their cancellation pages. Under
-                  the hood it's Flutter, Firebase, and Riverpod, with 158 tests.
-                </p>
-
-                <div class="tracklist" data-reveal>
-                  <h4 class="tracklist__head">what's inside</h4>
-                  <ol>
-                    <li>
-                      <span class="tracklist__no">01</span>
-                      <div><strong>Calendar view</strong><span>A month-by-month grid of renewals with brand marks and a density cap.</span></div>
-                    </li>
-                    <li>
-                      <span class="tracklist__no">02</span>
-                      <div><strong>Ledger view</strong><span>Monthly and yearly totals, a seven-day renewal strip, and quick filters.</span></div>
-                    </li>
-                    <li>
-                      <span class="tracklist__no">03</span>
-                      <div><strong>Honest totals</strong><span>Weekly, monthly, and yearly cycles, totalled per currency, with safe month-end dates.</span></div>
-                    </li>
-                    <li>
-                      <span class="tracklist__no">04</span>
-                      <div><strong>On-device reminders</strong><span>Local notifications three days before a renewal or trial ends — no push server.</span></div>
-                    </li>
-                    <li>
-                      <span class="tracklist__no">05</span>
-                      <div><strong>35+ presets</strong><span>Netflix, Spotify, ChatGPT, Claude, Cursor, Canva, Adobe CC and others, with search.</span></div>
-                    </li>
-                    <li>
-                      <span class="tracklist__no">06</span>
-                      <div><strong>Cancellation directory</strong><span>Direct links and short instructions for 35 services, with offline fallbacks.</span></div>
-                    </li>
-                    <li>
-                      <span class="tracklist__no">07</span>
-                      <div><strong>Accounts &amp; export</strong><span>Google sign-in or email with a six-digit OTP, light and dark themes, and CSV export.</span></div>
-                    </li>
-                  </ol>
-                </div>
-
-                <div class="chips" data-reveal>
-                  <span>Flutter</span>
-                  <span>Dart</span>
-                  <span>Firebase Auth</span>
-                  <span>Cloud Firestore</span>
-                  <span>Riverpod</span>
-                  <span>Local notifications</span>
-                </div>
-                <p class="fineprint" data-reveal>
-                  Academic project — billing and the premium tier are simulated. 158 tests, zero
-                  analyzer warnings.
-                </p>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- ALSO BUILT ----------------------------------------------- -->
-        <div class="wrap also">
-          <div class="also__head" data-reveal>
-            <h3 class="also__title">also built</h3>
-            <p class="hand also__note">smaller, but real</p>
-            <span class="doodle also__star" data-doodle="star5" aria-hidden="true"></span>
-          </div>
-
-          <div class="also__grid">
-            <!-- New Century Books OIMS -->
-            <article class="card" aria-labelledby="ncb-title" data-reveal>
-              <div class="card__top">
-                <p class="catalog">catalog no. 03 <span>·</span> web application <span>·</span> Laravel</p>
-                <ul class="card__links" aria-label="New Century Books links">
-                  <li>
-                    <a class="link-arrow" href="https://github.com/DioVale2002/ProjectNiLeanRyleugDionard" target="_blank" rel="noopener noreferrer">
-                      github <span aria-hidden="true">↗</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a class="link-arrow" href="https://newcenturybooks.onrender.com/" target="_blank" rel="noopener noreferrer">
-                      live demo <span aria-hidden="true">↗</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-              <h3 class="card__title" id="ncb-title">New Century Books OIMS</h3>
-              <p class="card__tagline">Order and inventory management for a bookstore.</p>
-
-              <div class="gallery gallery--compact gallery--landscape" data-gallery data-label="New Century Books">
-                <div class="gallery__stage">
-                  <button class="gallery__btn gallery__btn--prev" type="button" aria-label="Previous New Century Books screenshot">
-                    <span aria-hidden="true">←</span>
-                  </button>
-                  <figure class="gallery__frame">
-                    <button class="gallery__zoom" type="button" aria-label="Open New Century Books screenshot larger">
-                      <img
-                        class="gallery__main"
-                        src="./assets/projects/NCB LANDIGN.png"
-                        alt="New Century Books landing page"
-                        width="1905"
-                        height="1010"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </button>
-                  </figure>
-                  <button class="gallery__btn gallery__btn--next" type="button" aria-label="Next New Century Books screenshot">
-                    <span aria-hidden="true">→</span>
-                  </button>
-                  <span class="gallery__count" data-gallery-count aria-hidden="true">01 / 04</span>
-                </div>
-                <div class="gallery__thumbs" role="group" aria-label="New Century Books screenshots">
-                  <button class="gallery__thumb is-active" type="button" aria-label="View New Century Books screenshot 1: landing page" aria-current="true">
-                    <img src="./assets/projects/NCB LANDIGN.png" alt="" loading="lazy" />
-                  </button>
-                  <button class="gallery__thumb" type="button" aria-label="View New Century Books screenshot 2: book catalog">
-                    <img src="./assets/projects/NCB BOOKS.png" alt="" loading="lazy" />
-                  </button>
-                  <button class="gallery__thumb" type="button" aria-label="View New Century Books screenshot 3: admin dashboard">
-                    <img src="./assets/projects/NCB ADMIN.png" alt="" loading="lazy" />
-                  </button>
-                  <button class="gallery__thumb" type="button" aria-label="View New Century Books screenshot 4: login">
-                    <img src="./assets/projects/NCB LOGIN.png" alt="" loading="lazy" />
-                  </button>
-                </div>
-              </div>
-
-              <p class="card__text">
-                An order and inventory management system for New Century Books. I built the front end
-                — the catalog, order, and admin screens — with Tailwind CSS and JavaScript inside
-                Laravel, backed by MySQL.
-              </p>
-              <ul class="card__list">
-                <li>Book catalog with stock levels</li>
-                <li>Order management and admin dashboard</li>
-                <li>Responsive, reusable front-end components</li>
-              </ul>
-              <div class="chips">
-                <span>Laravel</span>
-                <span>PHP</span>
-                <span>Tailwind CSS</span>
-                <span>JavaScript</span>
-                <span>MySQL</span>
-              </div>
-            </article>
-
-            <!-- XGBoost Phishing Detection -->
-            <article class="card" aria-labelledby="xg-title" data-reveal style="--d: 100ms">
-              <div class="card__top">
-                <p class="catalog">catalog no. 04 <span>·</span> machine learning <span>·</span> Python</p>
-                <ul class="card__links" aria-label="XGBoost Phishing Detection links">
-                  <li>
-                    <a class="link-arrow" href="https://github.com/90377Sednaaa/XGBoost-Phishing-Detector" target="_blank" rel="noopener noreferrer">
-                      github <span aria-hidden="true">↗</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a class="link-arrow" href="https://huggingface.co/spaces/Sedna90377/Phishing-Detector" target="_blank" rel="noopener noreferrer">
-                      live demo <span aria-hidden="true">↗</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-              <h3 class="card__title" id="xg-title">XGBoost Phishing Detection</h3>
-              <p class="card__tagline">A small model that flags phishing sites.</p>
-
-              <div class="gallery gallery--compact gallery--landscape" data-gallery data-label="XGBoost Phishing Detection">
-                <div class="gallery__stage">
-                  <button class="gallery__btn gallery__btn--prev" type="button" aria-label="Previous XGBoost screenshot">
-                    <span aria-hidden="true">←</span>
-                  </button>
-                  <figure class="gallery__frame">
-                    <button class="gallery__zoom" type="button" aria-label="Open XGBoost screenshot larger">
-                      <img
-                        class="gallery__main"
-                        src="./assets/projects/XG BOOST RESULT.png"
-                        alt="XGBoost phishing detector result screen showing a phishing URL flagged as detected"
-                        width="1898"
-                        height="1010"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </button>
-                  </figure>
-                  <button class="gallery__btn gallery__btn--next" type="button" aria-label="Next XGBoost screenshot">
-                    <span aria-hidden="true">→</span>
-                  </button>
-                  <span class="gallery__count" data-gallery-count aria-hidden="true">01 / 03</span>
-                </div>
-                <div class="gallery__thumbs" role="group" aria-label="XGBoost screenshots">
-                  <button class="gallery__thumb is-active" type="button" aria-label="View XGBoost screenshot 1: result" aria-current="true">
-                    <img src="./assets/projects/XG BOOST RESULT.png" alt="" loading="lazy" />
-                  </button>
-                  <button class="gallery__thumb" type="button" aria-label="View XGBoost screenshot 2: analysis in progress">
-                    <img src="./assets/projects/XG BOOST ANALYZE.png" alt="" loading="lazy" />
-                  </button>
-                  <button class="gallery__thumb" type="button" aria-label="View XGBoost screenshot 3: home">
-                    <img src="./assets/projects/XG BOOST.png" alt="" loading="lazy" />
-                  </button>
-                </div>
-              </div>
-
-              <p class="card__text">
-                A phishing detector trained on the UCI Phishing Websites dataset. I trained an XGBoost
-                classifier with 10-fold cross-validation, then wrapped it in a Flask app so
-                predictions can be tested from a browser.
-              </p>
-              <ul class="card__list">
-                <li>XGBoost classifier with scikit-learn</li>
-                <li>10-fold cross-validation on the UCI dataset</li>
-                <li>Flask backend serving live predictions</li>
-              </ul>
-              <div class="chips">
-                <span>Python</span>
-                <span>XGBoost</span>
-                <span>scikit-learn</span>
-                <span>Flask</span>
-                <span>Jupyter</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================ -->
-      <!-- 04 — TOOLKIT                                                  -->
-      <!-- ============================================================ -->
-      <section class="toolkit section" id="toolkit" aria-labelledby="toolkit-title">
-        <span class="doodle toolkit__flower" data-doodle="flower" data-draw aria-hidden="true"></span>
-        <span class="doodle toolkit__star" data-doodle="star" aria-hidden="true"></span>
-        <span class="doodle toolkit__cube" data-doodle="cube" aria-hidden="true"></span>
-
+      <section
+        class="section about surface--light"
+        id="about"
+        data-surface="light"
+        data-scribble-anchor="starburst"
+        data-scribble-side="right"
+        data-scribble-y="0.30"
+        aria-labelledby="about-title"
+      >
         <div class="wrap">
           <header class="section-head">
-            <p class="eyebrow" data-reveal><span>04</span> toolkit</p>
-            <h2 class="h2" id="toolkit-title" data-reveal>what I <em>work with</em></h2>
-            <p class="section-head__meta" data-reveal>
-              Tools I've actually shipped with — not everything I've ever opened.
-            </p>
+            <h2 class="h2" id="about-title" data-hl>about</h2>
           </header>
 
-          <div class="kit">
-            <div class="kit__group" data-reveal>
-              <h3><span class="hand">01</span> languages</h3>
-              <ul>
-                <li>JavaScript</li>
-                <li>Python</li>
-                <li>Java</li>
-                <li>PHP</li>
-                <li>SQL</li>
-                <li>HTML5</li>
-                <li>CSS3</li>
-                <li>Dart</li>
-              </ul>
+          <div class="about__grid" data-reveal>
+            <div class="about__text">
+              <p class="lead">
+                BS Computer Science student at the University of Mindanao in Davao City (2022–present).
+              </p>
+              <p class="about__copy">
+                I focus on front-end architecture, accessible component systems, and cross-platform
+                Android apps in Flutter, stepping into Laravel and REST backends whenever a feature
+                needs both sides.
+              </p>
+
+              <dl class="ledger">
+                <div class="ledger__row">
+                  <dt>languages</dt>
+                  <dd>JavaScript · Python · Java · PHP · Dart · SQL · HTML5 · CSS3</dd>
+                </div>
+                <div class="ledger__row">
+                  <dt>front-end</dt>
+                  <dd>Tailwind CSS · React · Component Systems · Responsive UI · Accessibility</dd>
+                </div>
+                <div class="ledger__row">
+                  <dt>back-end</dt>
+                  <dd>Laravel · Flask · MySQL · PostgreSQL · SQLite · Firebase · REST APIs</dd>
+                </div>
+                <div class="ledger__row">
+                  <dt>mobile &amp; tools</dt>
+                  <dd>Flutter · Kotlin · Git &amp; GitHub · Figma · Automated Testing</dd>
+                </div>
+              </dl>
             </div>
-            <div class="kit__group" data-reveal style="--d: 80ms">
-              <h3><span class="hand">02</span> front-end</h3>
-              <ul>
-                <li>Tailwind CSS</li>
-                <li>DaisyUI</li>
-                <li>Responsive layouts</li>
-                <li>Accessible interfaces</li>
-                <li>Component systems</li>
-                <li>React <em>learning</em></li>
-                <li>Three.js <em>this site</em></li>
-                <li>Lenis <em>this site</em></li>
-              </ul>
+
+            <div class="about__portals">
+              <div class="exif-rail exif-rail--light" aria-hidden="true">
+                <span>|| Davao City · 2026</span>
+                <span>| BS Computer Science</span>
+                <span>| colour space: sRGB</span>
+              </div>
+              <div class="portal-stack">
+                <div class="portal portal--meadow">
+                  <img
+                    src="./assets/images/nurture-meadow.jpg"
+                    alt="Wild meadow grass silhouetted against a deep blue summer sky"
+                    width="1500"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="portal portal--portrait">
+                  <img
+                    src="./assets/images/Profile.jpg"
+                    alt="Lean Murillo standing on a wooden walkway in a green garden in Davao City"
+                    width="960"
+                    height="958"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
             </div>
-            <div class="kit__group" data-reveal style="--d: 160ms">
-              <h3><span class="hand">03</span> back-end &amp; data</h3>
-              <ul>
-                <li>Laravel</li>
-                <li>Flask</li>
-                <li>MySQL</li>
-                <li>PostgreSQL</li>
-                <li>SQLite</li>
-                <li>Firebase</li>
-                <li>REST APIs</li>
-              </ul>
+          </div>
+
+          <!-- Credentials ledger -->
+          <div class="credentials">
+            <h3 class="sub-head">certifications</h3>
+            <div class="cert-list">
+              <article class="cert-row">
+                <img
+                  class="cert-row__badge"
+                  src="./assets/certificates/JavaLogo.png"
+                  alt="Certiport IT Specialist Java badge"
+                  width="44"
+                  height="44"
+                  loading="lazy"
+                />
+                <div class="cert-row__main">
+                  <h4>IT Specialist in Java</h4>
+                  <p>Certiport</p>
+                </div>
+                <div class="cert-row__actions">
+                  <a
+                    class="link-line"
+                    href="https://www.credly.com/badges/827e547d-acc5-4bae-ae18-f049d26efa03/public_url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    credly ↗
+                  </a>
+                  <button
+                    class="link-line link-line--btn"
+                    type="button"
+                    data-lightbox-src="./assets/certificates/javaCert.png"
+                    data-lightbox-alt="Certiport IT Specialist in Java certificate for Lean Adrian B. Murillo"
+                  >
+                    view certificate
+                  </button>
+                </div>
+              </article>
+
+              <article class="cert-row">
+                <img
+                  class="cert-row__badge"
+                  src="./assets/certificates/databasesLogo.png"
+                  alt="Certiport IT Specialist Databases badge"
+                  width="44"
+                  height="44"
+                  loading="lazy"
+                />
+                <div class="cert-row__main">
+                  <h4>IT Specialist in Databases</h4>
+                  <p>Certiport</p>
+                </div>
+                <div class="cert-row__actions">
+                  <a
+                    class="link-line"
+                    href="https://www.credly.com/badges/fdeacb1b-637f-43ed-a437-8787ac4b1fea/public_url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    credly ↗
+                  </a>
+                  <button
+                    class="link-line link-line--btn"
+                    type="button"
+                    data-lightbox-src="./assets/certificates/databaseCert.png"
+                    data-lightbox-alt="Certiport IT Specialist in Databases certificate for Lean Adrian B. Murillo"
+                  >
+                    view certificate
+                  </button>
+                </div>
+              </article>
+
+              <article class="cert-row">
+                <img
+                  class="cert-row__badge"
+                  src="./assets/certificates/ImageSecurity.png"
+                  alt="Certiport IT Specialist Network Security badge"
+                  width="44"
+                  height="44"
+                  loading="lazy"
+                />
+                <div class="cert-row__main">
+                  <h4>IT Specialist in Network Security</h4>
+                  <p>Certiport</p>
+                </div>
+                <div class="cert-row__actions">
+                  <a
+                    class="link-line"
+                    href="https://www.credly.com/badges/a060a33e-9e43-4a22-a3e2-f1b20054ed8b/public_url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    credly ↗
+                  </a>
+                  <button
+                    class="link-line link-line--btn"
+                    type="button"
+                    data-lightbox-src="./assets/certificates/netsecCert.png"
+                    data-lightbox-alt="Certiport IT Specialist in Network Security certificate for Lean Adrian B. Murillo"
+                  >
+                    view certificate
+                  </button>
+                </div>
+              </article>
             </div>
-            <div class="kit__group" data-reveal style="--d: 240ms">
-              <h3><span class="hand">04</span> tools &amp; practice</h3>
-              <ul>
-                <li>Flutter</li>
-                <li>Kotlin</li>
+
+            <div class="workshops-bar">
+              <span class="workshops-bar__label">workshops · university of mindanao</span>
+              <ul class="workshops-bar__list">
                 <li>Git &amp; GitHub</li>
-                <li>Figma</li>
-                <li>Canva</li>
-                <li>Jupyter Notebook</li>
-                <li>Automated testing</li>
+                <li>Modern JavaScript</li>
+                <li>Quality Assurance</li>
+                <li>Workplace Readiness</li>
               </ul>
             </div>
           </div>
@@ -1034,237 +718,63 @@
       </section>
 
       <!-- ============================================================ -->
-      <!-- 05 — CREDENTIALS                                              -->
+      <!-- 04 — EXPERIMENTAL LAB (Three.js Nurture Study)                -->
       <!-- ============================================================ -->
-      <section class="credentials section" id="credentials" aria-labelledby="credentials-title">
+      <section
+        class="section lab surface--dark"
+        id="lab"
+        data-surface="dark"
+        data-nurture-lab
+        data-scribble-anchor="orbits"
+        data-scribble-side="left"
+        data-scribble-y="0.52"
+        aria-labelledby="lab-title"
+      >
         <div class="wrap">
-          <header class="section-head">
-            <p class="eyebrow" data-reveal><span>05</span> credentials</p>
-            <h2 class="h2" id="credentials-title" data-reveal>certifications &amp; <em>workshops</em></h2>
-            <p class="section-head__meta" data-reveal>
-              Certiport badges, plus workshops and seminars from the University of Mindanao.
+          <header class="section-head lab__head">
+            <div>
+              <h2 class="h2" id="lab-title" data-hl>spatial studies</h2>
+            </div>
+            <p class="lab__desc">
+              L-shaped glowing video stage with real-time GLSL water reflections, a hovering
+              wireframe core, and a looping 3D scribble.
             </p>
           </header>
 
-          <div class="certs">
-            <article class="cert" data-reveal>
-              <div class="cert__top">
-                <img src="./assets/certificates/JavaLogo.png" alt="IT Specialist Java badge" width="64" height="64" loading="lazy" />
-                <span class="cert__issuer">Certiport</span>
-              </div>
-              <h3>IT Specialist in Java</h3>
-              <p>Core Java, object-oriented programming, and the standard library.</p>
-              <div class="cert__links">
-                <a class="link-arrow" href="https://www.credly.com/badges/827e547d-acc5-4bae-ae18-f049d26efa03/public_url" target="_blank" rel="noopener noreferrer">
-                  verify on Credly <span aria-hidden="true">↗</span>
-                </a>
-                <button
-                  class="link-arrow link-arrow--btn"
-                  type="button"
-                  data-lightbox-src="./assets/certificates/javaCert.png"
-                  data-lightbox-alt="Certiport IT Specialist in Java certificate awarded to Lean Adrian B. Murillo"
-                >
-                  view certificate
+          <div class="lab__stage" data-reveal>
+            <div class="lab__bar">
+              <div class="lab__modes" role="group" aria-label="Three.js study modes">
+                <button class="lab__tab is-active" type="button" data-lab-mode="stage" aria-pressed="true">
+                  01 video stage
+                </button>
+                <button class="lab__tab" type="button" data-lab-mode="knot" aria-pressed="false">
+                  02 3d scribble
+                </button>
+                <button class="lab__tab" type="button" data-lab-mode="water" aria-pressed="false">
+                  03 water &amp; sky
                 </button>
               </div>
-            </article>
-
-            <article class="cert" data-reveal style="--d: 90ms">
-              <div class="cert__top">
-                <img src="./assets/certificates/databasesLogo.png" alt="IT Specialist Databases badge" width="64" height="64" loading="lazy" />
-                <span class="cert__issuer">Certiport</span>
-              </div>
-              <h3>IT Specialist in Databases</h3>
-              <p>Database design, SQL queries, and relational modelling.</p>
-              <div class="cert__links">
-                <a class="link-arrow" href="https://www.credly.com/badges/fdeacb1b-637f-43ed-a437-8787ac4b1fea/public_url" target="_blank" rel="noopener noreferrer">
-                  verify on Credly <span aria-hidden="true">↗</span>
-                </a>
-                <button
-                  class="link-arrow link-arrow--btn"
-                  type="button"
-                  data-lightbox-src="./assets/certificates/databaseCert.png"
-                  data-lightbox-alt="Certiport IT Specialist in Databases certificate awarded to Lean Adrian B. Murillo"
-                >
-                  view certificate
+              <div class="lab__controls">
+                <button class="lab__ctrl" type="button" data-reseed>
+                  seed <span data-seed-display>0x000000</span> ↻
                 </button>
-              </div>
-            </article>
-
-            <article class="cert" data-reveal style="--d: 180ms">
-              <div class="cert__top">
-                <img src="./assets/certificates/ImageSecurity.png" alt="IT Specialist Network Security badge" width="64" height="64" loading="lazy" />
-                <span class="cert__issuer">Certiport</span>
-              </div>
-              <h3>IT Specialist in Network Security</h3>
-              <p>Network security fundamentals, infrastructure, and endpoint controls.</p>
-              <div class="cert__links">
-                <a class="link-arrow" href="https://www.credly.com/badges/a060a33e-9e43-4a22-a3e2-f1b20054ed8b/public_url" target="_blank" rel="noopener noreferrer">
-                  verify on Credly <span aria-hidden="true">↗</span>
-                </a>
-                <button
-                  class="link-arrow link-arrow--btn"
-                  type="button"
-                  data-lightbox-src="./assets/certificates/netsecCert.png"
-                  data-lightbox-alt="Certiport IT Specialist in Network Security certificate awarded to Lean Adrian B. Murillo"
-                >
-                  view certificate
+                <button class="lab__ctrl" type="button" data-lab-pause aria-pressed="false">
+                  pause
                 </button>
-              </div>
-            </article>
-          </div>
-
-          <div class="workshops" data-reveal>
-            <h3 class="workshops__title">workshops &amp; seminars</h3>
-            <ul>
-              <li>
-                <span class="workshops__name">Git &amp; GitHub Workshop</span>
-                <span class="workshops__place">University of Mindanao</span>
-                <span class="workshops__note">Version control workflows, branching, and pull requests.</span>
-              </li>
-              <li>
-                <span class="workshops__name">JavaScript Workshop</span>
-                <span class="workshops__place">University of Mindanao</span>
-                <span class="workshops__note">Modern JavaScript and web architecture.</span>
-              </li>
-              <li>
-                <span class="workshops__name">Quality Assurance Seminar</span>
-                <span class="workshops__place">University of Mindanao</span>
-                <span class="workshops__note">Testing process, bug tracking, and release readiness.</span>
-              </li>
-              <li>
-                <span class="workshops__name">Workplace Readiness &amp; Wellness Seminar</span>
-                <span class="workshops__place">University of Mindanao</span>
-                <span class="workshops__note">Workplace etiquette, professional ethics, and mental health at work.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================ -->
-      <!-- SKY MOMENT — a paper dove crosses the sky as you scroll       -->
-      <!-- ============================================================ -->
-      <section class="sky-moment" data-sky-section aria-labelledby="sky-title">
-        <div class="sky-moment__sticky">
-          <div class="sky-moment__bg" aria-hidden="true">
-            <span class="cloud cloud--7"></span>
-            <span class="cloud cloud--8"></span>
-            <span class="cloud cloud--9"></span>
-            <span class="sky-moment__sun"></span>
-          </div>
-          <div class="sky-moment__canvas" data-sky-canvas aria-hidden="true"></div>
-          <div class="sky-moment__fallback" aria-hidden="true">
-            <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
-              <polygon points="106,72 142,10 162,34 130,82" fill="#dfe7f2"/>
-              <polygon points="106,72 142,10 138,54" fill="#c3d0e2"/>
-              <polygon points="98,74 40,38 66,60" fill="#f3f6fb"/>
-              <polygon points="98,74 66,60 62,86 86,92" fill="#dfe7f2"/>
-              <polygon points="148,76 98,62 104,90" fill="#ffffff"/>
-              <polygon points="148,76 104,90 100,106" fill="#e8eef7"/>
-              <polygon points="98,62 104,90 82,84" fill="#f3f6fb"/>
-              <polygon points="104,90 100,106 82,84" fill="#c3d0e2"/>
-              <polygon points="136,74 140,64 180,34 170,56" fill="#ffffff"/>
-              <polygon points="136,74 170,56 152,84" fill="#dfe7f2"/>
-              <polygon points="180,34 198,62 170,56" fill="#e8eef7"/>
-              <polygon points="180,34 170,56 164,44" fill="#f7f9fd"/>
-              <polygon points="100,72 56,6 36,44 88,88" fill="#ffffff"/>
-              <polygon points="100,72 56,6 68,58" fill="#f3f6fb"/>
-              <polygon points="100,72 68,58 88,88" fill="#dfe7f2"/>
-              <g stroke="#b4c3d9" stroke-width="1.1" stroke-linejoin="round" opacity="0.8" fill="none">
-                <path d="M100 72 L56 6 L36 44 L88 88 Z"/>
-                <path d="M100 72 L68 58 L88 88"/>
-                <path d="M148 76 L104 90 L100 106"/>
-                <path d="M98 62 L104 90 L82 84"/>
-                <path d="M106 72 L142 10 L162 34 L130 82"/>
-                <path d="M136 74 L180 34 L198 62"/>
-              </g>
-            </svg>
-          </div>
-
-          <div class="sky-moment__copy wrap">
-            <p class="eyebrow eyebrow--light"><span>✳</span> a small pause</p>
-            <h2 class="sky-moment__title" id="sky-title">look up.</h2>
-            <p class="sky-moment__sub">
-              <span class="sky-moment__sub-hl">then scroll down and say hi <span aria-hidden="true">↓</span></span>
-            </p>
-          </div>
-
-          <div class="sky-moment__meta" aria-hidden="true">
-            <span class="kaomoji">(ജNജ)</span>
-            <span>davao city · 07°04′N 125°36′E</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================ -->
-      <!-- 06 — CONTACT                                                  -->
-      <!-- ============================================================ -->
-      <section class="contact section" id="contact" aria-labelledby="contact-title">
-        <div class="wrap">
-          <p class="eyebrow" data-reveal><span>06</span> contact</p>
-
-          <div class="contact__grid">
-            <div class="contact__intro">
-              <span class="doodle contact__flowers" data-doodle="burst-flowers" aria-hidden="true"></span>
-              <h2 class="contact__title" id="contact-title" data-reveal>say <em>hello.</em></h2>
-              <p class="lead" data-reveal>
-                I'm open to front-end roles, internships, and freelance work. Email is the fastest way
-                to reach me — I usually reply within a day.
-              </p>
-              <p class="contact__status" data-reveal>
-                <span class="pulse-dot" aria-hidden="true"></span> available for new work
-              </p>
-
-              <div class="contact__hand" aria-hidden="true">
-                <span class="hand">say hi anytime</span>
-                <span class="doodle contact__arrow" data-doodle="arrow" data-scroll-draw></span>
-                <span class="proc-scribble contact__scribble" data-scribble="zigzag"></span>
               </div>
             </div>
 
-            <div class="contact__links" data-reveal>
-              <div class="contact__email-row">
-                <a class="contact__email" href="mailto:l.murillo.546842@umindanao.edu.ph">
-                  <span class="contact__label">email</span>
-                  <span class="contact__value">l.murillo.546842@umindanao.edu.ph</span>
-                  <span class="contact__icon" aria-hidden="true">↗</span>
-                </a>
-                <button class="copy-btn" type="button" data-copy="l.murillo.546842@umindanao.edu.ph">
-                  <span data-copy-label>copy address</span>
-                </button>
+            <div class="lab__viewport" data-lab-canvas>
+              <div class="lab__fallback">
+                <img
+                  src="./assets/images/nurture-sky.jpg"
+                  alt="Sky portal static preview"
+                  width="1200"
+                  height="1600"
+                  loading="lazy"
+                />
               </div>
-
-              <ul class="contact__list">
-                <li>
-                  <a href="https://github.com/90377Sednaaa" target="_blank" rel="noopener noreferrer">
-                    <span class="contact__label">github</span>
-                    <span class="contact__value">github.com/90377Sednaaa</span>
-                    <span class="contact__icon" aria-hidden="true">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://facebook.com/90377Sednaaa" target="_blank" rel="noopener noreferrer">
-                    <span class="contact__label">facebook</span>
-                    <span class="contact__value">facebook.com/90377Sednaaa</span>
-                    <span class="contact__icon" aria-hidden="true">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="tel:+639164371517">
-                    <span class="contact__label">phone</span>
-                    <span class="contact__value">+63 916 437 1517</span>
-                    <span class="contact__icon" aria-hidden="true">→</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="./assets/Resume/Resume.docx.pdf" download="Murillo_Resume.pdf">
-                    <span class="contact__label">résumé</span>
-                    <span class="contact__value">PDF · 2 pages</span>
-                    <span class="contact__icon" aria-hidden="true">↓</span>
-                  </a>
-                </li>
-              </ul>
+              <span class="lab__hint" aria-hidden="true">drag to orbit · click water for ripples · live video</span>
             </div>
           </div>
         </div>
@@ -1272,108 +782,113 @@
     </main>
 
     <!-- ============================================================ -->
-    <!-- FOOTER                                                        -->
+    <!-- 05 — CONTACT & CLOSING PORTAL (Void Black)                    -->
     <!-- ============================================================ -->
-    <footer class="site-footer">
-      <div class="site-footer__meadow" aria-hidden="true">
-        <span class="site-footer__sun-glow"></span>
-        <span class="doodle site-footer__sun" data-doodle="sun"></span>
+    <footer
+      class="closing surface--dark"
+      id="contact"
+      data-surface="dark"
+      data-scribble-anchor="spiky"
+      data-scribble-side="left"
+      data-scribble-y="0.48"
+      aria-labelledby="contact-title"
+    >
+      <div class="wrap closing__inner">
+        <div class="closing__grid">
+          <div class="closing__portal-wrap">
+            <div class="portal portal--twilight">
+              <img
+                src="./assets/images/nurture-twilight.jpg"
+                alt="Quiet twilight pier overlooking calm deep cobalt water and distant glowing shoreline lights"
+                width="1200"
+                height="1600"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
 
-        <svg class="site-footer__hills" viewBox="0 0 1440 300" preserveAspectRatio="none" focusable="false">
-          <defs>
-            <linearGradient id="ft-hill-far" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#cfe1a8" />
-              <stop offset="0.5" stop-color="#dbe8b6" />
-              <stop offset="0.72" stop-color="#f0e6b0" />
-              <stop offset="1" stop-color="#c8dc9d" />
-            </linearGradient>
-            <linearGradient id="ft-hill-mid" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#9dcb7b" />
-              <stop offset="0.55" stop-color="#70ae5e" />
-              <stop offset="1" stop-color="#4e9350" />
-            </linearGradient>
-            <linearGradient id="ft-hill-near" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#4d9749" />
-              <stop offset="0.5" stop-color="#357b3d" />
-              <stop offset="1" stop-color="#235a32" />
-            </linearGradient>
-            <filter id="ft-hill-wobble" x="-3%" y="-8%" width="106%" height="116%" color-interpolation-filters="sRGB">
-              <feTurbulence type="fractalNoise" baseFrequency="0.012 0.035" numOctaves="2" seed="9" result="w" />
-              <feDisplacementMap in="SourceGraphic" in2="w" scale="9" xChannelSelector="R" yChannelSelector="G" />
-            </filter>
-          </defs>
-          <g filter="url(#ft-hill-wobble)">
-            <path d="M-20 168 C 150 128 290 112 460 132 C 620 150 760 96 960 92 C 1120 88 1270 118 1460 104 L1460 310 L-20 310 Z" fill="url(#ft-hill-far)" />
-            <path d="M-20 212 C 160 186 330 168 540 190 C 730 210 880 150 1080 154 C 1230 158 1340 186 1460 176 L1460 310 L-20 310 Z" fill="url(#ft-hill-mid)" />
-            <path d="M-20 250 C 200 222 400 244 640 254 C 880 264 1110 224 1460 238 L1460 310 L-20 310 Z" fill="url(#ft-hill-near)" />
-            <g fill="none" stroke-linecap="round">
-              <path d="M180 184l-4 -8M180 184l0 -11M180 184l4 -8M340 175l-4 -8M340 175l0 -11M340 175l4 -8M470 183l-4 -8M470 183l0 -11M470 183l4 -8M620 196l-4 -8M620 196l0 -11M620 196l4 -8M760 180l-4 -8M760 180l0 -11M760 180l4 -8M900 155l-4 -8M900 155l0 -11M900 155l4 -8M1010 150l-4 -8M1010 150l0 -11M1010 150l4 -8M1150 152l-4 -8M1150 152l0 -11M1150 152l4 -8M1280 168l-4 -8M1280 168l0 -11M1280 168l4 -8M1390 179l-4 -8M1390 179l0 -11M1390 179l4 -8" stroke="#8fc074" stroke-width="1.8" opacity="0.55" />
-              <path d="M120 236l-5 -9M120 236l0 -12M120 236l5 -9M300 232l-5 -9M300 232l0 -12M300 232l5 -9M520 250l-5 -9M520 250l0 -12M520 250l5 -9M760 256l-5 -9M760 256l0 -12M760 256l5 -9M1000 244l-5 -9M1000 244l0 -12M1000 244l5 -9M1240 230l-5 -9M1240 230l0 -12M1240 230l5 -9M1400 236l-5 -9M1400 236l0 -12M1400 236l5 -9" stroke="#1d5230" stroke-width="1.8" opacity="0.5" />
-            </g>
-            <g fill="#ecc65c" opacity="0.9">
-              <circle cx="160" cy="206" r="2.2" />
-              <circle cx="270" cy="214" r="2" />
-              <circle cx="430" cy="210" r="2.2" />
-              <circle cx="560" cy="222" r="2" />
-              <circle cx="720" cy="220" r="2.2" />
-              <circle cx="870" cy="196" r="2" />
-              <circle cx="1020" cy="198" r="2.2" />
-              <circle cx="1180" cy="200" r="2" />
-              <circle cx="1320" cy="212" r="2.2" />
-            </g>
-          </g>
-        </svg>
+          <div class="closing__body" data-reveal>
+            <h2 class="h2 closing__title" id="contact-title" data-hl>get in touch</h2>
+            <p class="lead">
+              Open to front-end roles, internships, and freelance projects.
+            </p>
 
-        <span class="doodle site-footer__meadow-lines" data-doodle="meadow"></span>
-
-        <span class="doodle site-footer__daisy site-footer__daisy--1" data-doodle="daisy"></span>
-        <span class="doodle site-footer__daisy site-footer__daisy--2" data-doodle="daisy"></span>
-
-        <span class="doodle site-footer__fg site-footer__fg--a" data-doodle="grass-fg"></span>
-        <span class="doodle site-footer__fg site-footer__fg--b" data-doodle="grass-fg"></span>
-        <span class="doodle site-footer__fg site-footer__fg--c" data-doodle="grass-fg"></span>
-
-        <span class="doodle site-footer__puff site-footer__puff--a" data-doodle="puff"></span>
-        <span class="doodle site-footer__puff site-footer__puff--b" data-doodle="puff"></span>
-
-        <span class="doodle site-footer__seed site-footer__seed--1" data-doodle="seed"></span>
-        <span class="doodle site-footer__seed site-footer__seed--2" data-doodle="seed"></span>
-        <span class="doodle site-footer__seed site-footer__seed--3" data-doodle="seed"></span>
-
-        <span class="site-footer__pollen"></span>
-      </div>
-      <div class="wrap site-footer__inner">
-        <div class="site-footer__top">
-          <p class="hand site-footer__thanks">
-            <span>thanks for scrolling.</span>
-            <span class="doodle site-footer__face" data-doodle="face" aria-hidden="true"></span>
-          </p>
-          <a class="btn btn--ink" href="#top">back to top <span aria-hidden="true">↑</span></a>
+            <ul class="contact-ledger">
+              <li class="contact-ledger__email">
+                <a href="mailto:l.murillo.546842@umindanao.edu.ph">
+                  <span class="contact-ledger__k">email</span>
+                  <span class="contact-ledger__v">l.murillo.546842@umindanao.edu.ph</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <button
+                  class="copy-btn"
+                  type="button"
+                  data-copy="l.murillo.546842@umindanao.edu.ph"
+                >
+                  <span data-copy-label>copy</span>
+                </button>
+              </li>
+              <li>
+                <a href="https://github.com/90377Sednaaa" target="_blank" rel="noopener noreferrer">
+                  <span class="contact-ledger__k">github</span>
+                  <span class="contact-ledger__v">github.com/90377Sednaaa</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://facebook.com/90377Sednaaa" target="_blank" rel="noopener noreferrer">
+                  <span class="contact-ledger__k">facebook</span>
+                  <span class="contact-ledger__v">facebook.com/90377Sednaaa</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="tel:+639164371517">
+                  <span class="contact-ledger__k">phone</span>
+                  <span class="contact-ledger__v">+63 916 437 1517</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="./assets/Resume/Resume.docx.pdf" download="Murillo_Resume.pdf">
+                  <span class="contact-ledger__k">résumé</span>
+                  <span class="contact-ledger__v">Murillo_Resume.pdf</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div class="site-footer__colophon">
-          <p>© 2026 Lean Murillo · Davao City, Philippines</p>
-          <p>
-            Set in Newsreader, Courier Prime, and Caveat. Palette and scribbles after Porter
-            Robinson's <em>Nurture</em>. Built with Three.js and Lenis.
-            <span class="kaomoji">(ജNജ)</span>
-          </p>
+
+        <div class="colophon">
+          <p>© 2026 Lean Murillo · Davao City</p>
+          <div class="colophon__right">
+            <button class="seed-btn seed-btn--quiet" type="button" data-reseed>
+              <span class="seed-btn__label">seed</span>
+              <span class="seed-btn__code" data-seed-display>0x000000</span>
+              <span class="seed-btn__icon" aria-hidden="true">↻</span>
+            </button>
+            <a class="link-line" href="#top">back to top ↑</a>
+          </div>
         </div>
       </div>
     </footer>
 
-    <!-- Lightbox dialog (screenshots and certificates) -->
+    <!-- Lightbox dialog -->
     <dialog class="lightbox" data-lightbox aria-label="Image viewer">
       <div class="lightbox__inner">
         <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close viewer">×</button>
-        <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous image">
-          <span aria-hidden="true">←</span>
-        </button>
+        <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous image">←</button>
         <figure class="lightbox__figure">
-          <img class="lightbox__img" data-lightbox-img alt="" />
+          <img
+            class="lightbox__img"
+            data-lightbox-img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt=""
+          />
         </figure>
-        <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Next image">
-          <span aria-hidden="true">→</span>
-        </button>
+        <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Next image">→</button>
         <p class="lightbox__count" data-lightbox-count aria-hidden="true"></p>
       </div>
     </dialog>
